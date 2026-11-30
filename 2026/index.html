@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>업비트 초단타 신호판 (거래대금 상위 20)</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;color:#182230;background:#f4f7fb}
+*{box-sizing:border-box}body{margin:0;padding:16px;max-width:920px;margin-inline:auto}
+h1{font-size:25px;margin:4px 0 5px}.sub{color:#657386;font-size:14px;margin:0 0 16px}
+.card{background:#fff;border:1px solid #dce4ee;border-radius:15px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #1c35500a}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+select,input,button{font:inherit;border:1px solid #cbd5e1;border-radius:10px;padding:12px;background:white;width:100%;min-height:46px}
+button{background:#175cd3;color:#fff;border:0;font-weight:700;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+.btn-sub{background:#344054}
+.btn-scan{background:#067647}
+.big{font-size:26px;font-weight:800}.muted{color:#667085;font-size:13px}
+.pill{display:inline-block;border-radius:999px;padding:7px 12px;font-weight:800;font-size:14px;background:#eef2f6;color:#475467}
+.buy{background:#dcfae6;color:#067647}.sell{background:#fee4e2;color:#b42318}.wait{background:#fff2cc;color:#8a6100}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.metric{background:#f7f9fc;border-radius:10px;padding:12px}.metric .v{font-size:19px;font-weight:800;margin-top:5px}
+table{width:100%;border-collapse:collapse;font-size:14px}td{padding:9px 4px;border-bottom:1px solid #edf0f4}td:last-child{text-align:right;font-weight:700}
+.scan-table td{padding:10px 6px;vertical-align:middle}
+.scan-table tr.clickable{cursor:pointer}
+.scan-table tr.clickable:hover{background:#f7f9fc}
+.scan-table tr.active-row{background:#eef4ff}
+.badge-sm{display:inline-block;border-radius:999px;padding:4px 9px;font-weight:800;font-size:12px}
+.note{background:#fff8e7;border:1px solid #f2d48b;border-radius:12px;padding:13px;font-size:14px;line-height:1.55}
+.good{color:#067647}.bad{color:#b42318}
+footer{color:#667085;font-size:12px;line-height:1.5;padding:8px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<h1>업비트 초단타 신호판</h1>
+<p class="sub">24시간 거래대금 상위 20개 자동 반영 · 1분봉 진입 조건 + 5분봉 추세 확인 · 매매 보조 도구</p>
+
+<div class="card">
+  <div class="row">
+    <div>
+      <label for="marketSearch">상위 20개 내 코인 검색</label>
+      <input id="marketSearch" type="search" placeholder="예: 비트코인, 리플, XRP" autocomplete="off">
+      <label for="market" style="margin-top:9px">분석할 코인 <span id="marketCount" class="muted">상위 20개 불러오는 중</span></label>
+      <select id="market">
+        <option value="">불러오는 중...</option>
+      </select>
+      <p id="marketNotice" class="muted" style="margin:6px 0 0">24시간 거래대금 상위 20개 코인을 자동으로 불러옵니다.</p>
+    </div>
+    <div>
+      <label for="capital">1회 매수 예정 금액(원)</label>
+      <input id="capital" type="number" min="5000" step="10000" value="300000">
+      <label style="margin-top:9px">상위 20개 스캔 동작</label>
+      <select id="autoPickMode">
+        <option value="none">선택 코인만 유지 (스캔 결과에서 직접 클릭)</option>
+        <option value="first_buy">매수 검토 코인 발견 시 첫 번째 종목 자동 선택</option>
+      </select>
+    </div>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button id="refresh">선택 코인 다시 분석</button>
+    <button id="scanTop20" class="btn-scan">상위 20개 전체 스캔</button>
+    <button id="auto" class="btn-sub">자동 새로고침: 켜짐</button>
+  </div>
+  <p class="muted" id="updated" style="margin-bottom:0">시세를 불러오는 중입니다.</p>
+</div>
+
+<div class="card">
+  <div class="row" style="justify-content:space-between">
+    <div><div class="muted">현재가</div><div class="big" id="price">-</div></div>
+    <div style="text-align:right"><div class="muted">자동 분석 결과</div><span id="signal" class="pill wait">분석 중</span></div>
+  </div>
+  <p id="summary" style="line-height:1.55;margin-bottom:0">업비트 공개 시세 데이터를 확인하고 있습니다.</p>
+</div>
+
+<div class="grid">
+  <div class="metric"><div class="muted">1분 EMA 5</div><div class="v" id="ema5">-</div></div>
+  <div class="metric"><div class="muted">1분 EMA 20</div><div class="v" id="ema20">-</div></div>
+  <div class="metric"><div class="muted">RSI 14</div><div class="v" id="rsi">-</div></div>
+  <div class="metric"><div class="muted">거래량 배수</div><div class="v" id="vol">-</div></div>
+</div>
+
+<div class="card">
+  <h3 style="margin:0 0 8px">매수·매도 판단 근거</h3>
+  <table>
+    <tr><td>1분봉 EMA 5가 EMA 20 위</td><td id="c1">확인 중</td></tr>
+    <tr><td>5분봉 EMA 5가 EMA 20 위</td><td id="c2">확인 중</td></tr>
+    <tr><td>RSI 50~70</td><td id="c3">확인 중</td></tr>
+    <tr><td>거래량이 이전 20봉 평균의 1.5배 이상</td><td id="c4">확인 중</td></tr>
+    <tr><td>직전 5개 봉 고점 돌파</td><td id="c5">확인 중</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <div class="row" style="justify-content:space-between;margin-bottom:6px">
+    <h3 style="margin:0">거래대금 상위 20개 실시간 스캔</h3>
+    <span id="scanStatus" class="muted">대기 중</span>
+  </div>
+  <p class="muted" style="margin:0 0 10px">행을 누르면 위 상세 분석 화면에 해당 코인이 선택됩니다. <b>매수 검토</b> 종목이 상단에 우선 표시됩니다.</p>
+  <div style="overflow-x:auto">
+    <table class="scan-table">
+      <thead>
+        <tr>
+          <td style="text-align:left">순위 / 코인</td>
+          <td style="text-align:right">현재가</td>
+          <td style="text-align:right">RSI / 거래량</td>
+          <td style="text-align:right">신호</td>
+        </tr>
+      </thead>
+      <tbody id="scanBody">
+        <tr><td colspan="4" class="muted" style="text-align:center">상위 20개 목록을 불러온 뒤 스캔합니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <h3 style="margin:0 0 8px">30만 원 매매 예시 계산</h3>
+  <p class="muted">목표 +0.7% / 손절 -0.5%를 가정합니다. 실제 체결 수익이 아닙니다.</p>
+  <table>
+    <tr><td>목표 수익 (수수료 전)</td><td class="good" id="target">+2,100원</td></tr>
+    <tr><td>손절 손실 (수수료 전)</td><td class="bad" id="stop">-1,500원</td></tr>
+    <tr><td>왕복 수수료 가정 (각 0.05%)</td><td id="fees">약 300원</td></tr>
+    <tr><td>목표 도달 시 예상 순이익</td><td class="good" id="net">약 +1,800원</td></tr>
+    <tr><td>손절 시 예상 순손실</td><td class="bad" id="netloss">약 -1,800원</td></tr>
+  </table>
+</div>
+
+<div class="note">
+  <b>중요한 사용 원칙</b><br>
+  이 화면은 공개 시세로 조건을 계산해 보여주는 연습용 도구입니다. 업비트 계정에 접속하지 않으며, 매수·매도 주문을 넣지 않습니다. API 키나 비밀번호를 입력하지 마세요. 신호가 떠도 즉시 매수하지 말고 차트와 호가, 수수료, 시장 상황을 직접 확인하세요.
+</div>
+
+<footer>
+데이터: 업비트 공개 시세 및 원화 마켓 목록 API. 24시간 거래대금(acc_trade_price_24h) 상위 20개 코인을 대상으로 하며, 자동 새로고침(20초) 시 선택 코인 분석 및 상위 20개 스캔을 진행합니다. 현재 진행 중인 봉은 신호 계산에서 제외합니다. 수익을 보장하지 않습니다.
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+let timer = null, busy = false, scanning = false, autoOn = true;
+let top20Markets = [];
+let scanResults = [];
+const fmt = n => Number.isFinite(n) ? Math.round(n).toLocaleString('ko-KR') : '-';
+const yesno = b => b ? '<span class="good">충족</span>' : '<span class="bad">미충족</span>';
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+function formatErr(e){
+  const proto = location.protocol;
+  const base = e && e.message ? e.message : String(e || '알 수 없는 오류');
+  if(proto === 'file:'){
+    return `${base} (현재 file:// 파일로 열려 있습니다. 삼성 인터넷·Chrome 등 기본 브라우저나 https:// 웹 주소로 열어보세요.)`;
+  }
+  return `${base} [접속환경: ${proto}]`;
+}
+
+function ema(values, period){
+  const k = 2 / (period + 1);
+  let e = values[0];
+  for(let i = 1; i < values.length; i++) e = values[i] * k + e * (1 - k);
+  return e;
+}
+
+function rsi(values, period = 14){
+  if(values.length < period + 1) return NaN;
+  let gains = 0, losses = 0;
+  for(let i = values.length - period; i < values.length; i++){
+    const d = values[i] - values[i - 1];
+    if(d > 0) gains += d; else losses -= d;
+  }
+  if(losses === 0) return 100;
+  return 100 - (100 / (1 + (gains / period) / (losses / period)));
+}
+
+async function fetchJson(url){
+  const res = await fetch(url, { cache: 'no-store' });
+  if(!res.ok) throw new Error(`HTTP ${res.status} 응답`);
+  return res.json();
+}
+
+async function loadTop20(){
+  const markets = await fetchJson('https://api.upbit.com/v1/market/all?isDetails=true');
+  const krwMarkets = markets.filter(x => x.market.startsWith('KRW-'));
+  if(!krwMarkets.length) throw new Error('원화 마켓 목록이 비어 있습니다.');
+
+  const codes = krwMarkets.map(x => x.market);
+  const tickers = [];
+  for(let i = 0; i < codes.length; i += 100){
+    const chunk = codes.slice(i, i + 100).join(',');
+    const part = await fetchJson(`https://api.upbit.com/v1/ticker?markets=${encodeURIComponent(chunk)}`);
+    tickers.push(...part);
+    await sleep(120);
+  }
+
+  const tickerMap = new Map(tickers.map(t => [t.market, t]));
+  top20Markets = krwMarkets
+    .map((m) => ({
+      ...m,
+      accTradePrice24h: tickerMap.get(m.market)?.acc_trade_price_24h ?? 0,
+      accTradeVolume24h: tickerMap.get(m.market)?.acc_trade_volume_24h ?? 0
+    }))
+    .sort((a, b) => b.accTradePrice24h - a.accTradePrice24h)
+    .slice(0, 20)
+    .map((m, idx) => ({ ...m, rank: idx + 1 }));
+
+  renderMarketSelect();
+  $('marketNotice').textContent = '24시간 거래대금 상위 20개만 표시됩니다. 순위는 주기적으로 갱신됩니다.';
+}
+
+function renderMarketSelect(){
+  const q = $('marketSearch').value.trim().toLowerCase();
+  const select = $('market');
+  const previous = select.value;
+
+  const filtered = top20Markets.filter(x =>
+    x.korean_name.toLowerCase().includes(q) ||
+    x.english_name.toLowerCase().includes(q) ||
+    x.market.toLowerCase().includes(q) ||
+    x.market.slice(5).toLowerCase().includes(q)
+  );
+
+  select.innerHTML = '';
+  if(!filtered.length){
+    const opt = document.createElement('option');
+    opt.value = '';
+    opt.textContent = '검색 결과가 없습니다';
+    select.appendChild(opt);
+    $('marketCount').textContent = `0개 / 상위 ${top20Markets.length}개`;
+    return;
+  }
+
+  filtered.forEach(x => {
+    const opt = document.createElement('option');
+    opt.value = x.market;
+    const ticker = x.market.slice(5);
+    const tradeB = Math.round(x.accTradePrice24h / 1e8).toLocaleString('ko-KR');
+    const caution = x.market_warning === 'CAUTION' ? ' · 투자유의' : '';
+    opt.textContent = `${x.rank}위 ${x.korean_name} (${ticker}) · ${tradeB}억${caution}`;
+    select.appendChild(opt);
+  });
+
+  if(filtered.some(x => x.market === previous)){
+    select.value = previous;
+  } else {
+    select.value = filtered[0].market;
+  }
+  $('marketCount').textContent = `검색 ${filtered.length}개 / 상위 ${top20Markets.length}개`;
+}
+
+async function candles(market, unit){
+  const url = `https://api.upbit.com/v1/candles/minutes/${unit}?market=${encodeURIComponent(market)}&count=100`;
+  const raw = await fetchJson(url);
+  return raw.slice(1).reverse();
+}
+
+async function ticker(market){
+  const data = await fetchJson(`https://api.upbit.com/v1/ticker?markets=${encodeURIComponent(market)}`);
+  return data[0].trade_price;
+}
+
+function analyze(one, five){
+  const closes = one.map(x => x.trade_price);
+  const vols = one.map(x => x.candle_acc_trade_volume);
+  const highs = one.map(x => x.high_price);
+  const last = closes.length - 1;
+
+  const e5 = ema(closes.slice(-40), 5);
+  const e20 = ema(closes.slice(-60), 20);
+  const e5_5m = ema(five.map(x => x.trade_price).slice(-40), 5);
+  const e20_5m = ema(five.map(x => x.trade_price).slice(-60), 20);
+  const rv = rsi(closes.slice(-30), 14);
+  const avgVol = vols.slice(-21, -1).reduce((a, b) => a + b, 0) / 20;
+  const volRatio = avgVol > 0 ? vols[last] / avgVol : 0;
+  const priorHigh = Math.max(...highs.slice(-6, -1));
+
+  const cond1 = e5 > e20;
+  const cond2 = e5_5m > e20_5m;
+  const cond3 = rv >= 50 && rv <= 70;
+  const cond4 = volRatio >= 1.5;
+  const cond5 = closes[last] > priorHigh;
+
+  const buy = cond1 && cond2 && cond3 && cond4 && cond5;
+  const bearish = e5 < e20 || closes[last] < e20 || rv < 45;
+  const label = buy ? '매수 검토' : bearish ? '매도 주의' : '관망';
+  const cls = buy ? 'buy' : bearish ? 'sell' : 'wait';
+
+  return { close: closes[last], e5, e20, rv, volRatio, cond1, cond2, cond3, cond4, cond5, buy, bearish, label, cls };
+}
+
+function renderDetail(marketObj, a, price){
+  $('price').textContent = fmt(price) + '원';
+  $('ema5').textContent = fmt(a.e5);
+  $('ema20').textContent = fmt(a.e20);
+  $('rsi').textContent = Number.isFinite(a.rv) ? a.rv.toFixed(1) : '-';
+  $('vol').textContent = a.volRatio.toFixed(2) + '배';
+
+  ['c1', 'c2', 'c3', 'c4', 'c5'].forEach((id, i) => {
+    $(id).innerHTML = yesno([a.cond1, a.cond2, a.cond3, a.cond4, a.cond5][i]);
+  });
+
+  const sig = $('signal');
+  const titlePrefix = marketObj ? `[${marketObj.rank}위 ${marketObj.korean_name}] ` : '';
+  if(a.buy){
+    sig.textContent = '매수 검토';
+    sig.className = 'pill buy';
+    $('summary').textContent = titlePrefix + '5가지 매수 조건이 모두 충족됐습니다. 그래도 실제 주문 전 호가와 차트를 확인하세요.';
+  } else if(a.bearish){
+    sig.textContent = '매도 주의';
+    sig.className = 'pill sell';
+    $('summary').textContent = titlePrefix + '단기 흐름이 약해졌습니다. 보유 중이라면 손절 기준과 추세 이탈 여부를 확인하세요. 미보유 상태에서 새로 매수하지 않는 편이 안전합니다.';
+  } else {
+    sig.textContent = '관망';
+    sig.className = 'pill wait';
+    $('summary').textContent = titlePrefix + '매수 조건이 모두 충족되지 않았습니다. 조건이 맞을 때까지 기다리는 신호입니다.';
+  }
+  renderScanTable();
+}
+
+async function refreshSelected(){
+  if(busy) return;
+  busy = true;
+  $('refresh').disabled = true;
+  try{
+    if(!top20Markets.length) await loadTop20();
+    const market = $('market').value;
+    if(!market) throw new Error('선택된 코인이 없습니다.');
+    const marketObj = top20Markets.find(m => m.market === market);
+    const [one, five, price] = await Promise.all([candles(market, 1), candles(market, 5), ticker(market)]);
+    if(one.length < 30 || five.length < 30) throw new Error('분석에 필요한 캔들 데이터가 아직 부족합니다.');
+    const a = analyze(one, five);
+    renderDetail(marketObj, a, price);
+    $('updated').textContent = '마지막 분석: ' + new Date().toLocaleString('ko-KR') + ' · 1분/5분 완료 봉 기준';
+  } catch(e){
+    const msg = formatErr(e);
+    $('signal').textContent = '조회 실패';
+    $('signal').className = 'pill sell';
+    $('summary').textContent = msg + ' 잠시 후 다시 시도하세요.';
+    $('updated').textContent = '오류: ' + msg;
+  } finally{
+    busy = false;
+    $('refresh').disabled = false;
+  }
+}
+
+function renderScanTable(){
+  const selectedMarket = $('market').value;
+  const tbody = $('scanBody');
+  if(!scanResults.length){
+    tbody.innerHTML = '<tr><td colspan="4" class="muted" style="text-align:center">스캔 결과가 없습니다.</td></tr>';
+    return;
+  }
+
+  const priority = x => x.buy ? 0 : (x.cls === 'wait' ? 1 : 2);
+  const sorted = [...scanResults].sort((a, b) => {
+    const pDiff = priority(a) - priority(b);
+    return pDiff !== 0 ? pDiff : a.rank - b.rank;
+  });
+
+  tbody.innerHTML = '';
+  sorted.forEach(item => {
+    const tr = document.createElement('tr');
+    tr.className = 'clickable' + (item.market === selectedMarket ? ' active-row' : '');
+    tr.innerHTML = `
+      <td style="text-align:left"><b>${item.rank}위</b> ${item.korean_name} <span class="muted">(${item.market.slice(5)})</span></td>
+      <td style="text-align:right">${fmt(item.price)}원</td>
+      <td style="text-align:right"><span class="muted">RSI ${Number.isFinite(item.rv) ? item.rv.toFixed(0) : '-'} · ${item.volRatio.toFixed(1)}배</span></td>
+      <td style="text-align:right"><span class="badge-sm ${item.cls}">${item.label}</span></td>
+    `;
+    tr.addEventListener('click', () => {
+      if($('market').value !== item.market){
+        $('market').value = item.market;
+      }
+      renderDetail(item, item, item.price);
+      $('updated').textContent = '마지막 분석: ' + new Date().toLocaleString('ko-KR') + ' · 스캔 항목 선택';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    tbody.appendChild(tr);
+  });
+}
+
+async function scanTop20(){
+  if(scanning) return;
+  scanning = true;
+  $('scanTop20').disabled = true;
+  try{
+    await loadTop20();
+    const results = [];
+    for(let i = 0; i < top20Markets.length; i++){
+      const m = top20Markets[i];
+      $('scanStatus').textContent = `스캔 중 (${i + 1}/${top20Markets.length}) · ${m.korean_name}`;
+      try{
+        const one = await candles(m.market, 1);
+        await sleep(140);
+        const five = await candles(m.market, 5);
+        await sleep(140);
+        const price = await ticker(m.market);
+        if(one.length >= 30 && five.length >= 30){
+          const a = analyze(one, five);
+          results.push({ ...m, ...a, price });
+        }
+      } catch(_){
+        // 개별 코인 일시 오류 시 건너뜀
+      }
+      await sleep(220);
+    }
+    scanResults = results;
+    renderScanTable();
+
+    const buyList = results.filter(x => x.buy);
+    $('scanStatus').textContent = buyList.length
+      ? `매수 검토 ${buyList.length}개 발견 (${buyList.map(x => x.korean_name).join(', ')})`
+      : `완료 · 현재 매수 검토 코인 없음 (${results.length}개 확인)`;
+
+    if($('autoPickMode').value === 'first_buy' && buyList.length){
+      const firstBuy = buyList[0];
+      if($('market').value !== firstBuy.market){
+        $('market').value = firstBuy.market;
+      }
+      renderDetail(firstBuy, firstBuy, firstBuy.price);
+    }
+  } catch(e){
+    $('scanStatus').textContent = '스캔 오류: ' + formatErr(e);
+  } finally{
+    scanning = false;
+    $('scanTop20').disabled = false;
+  }
+}
+
+function calc(){
+  const amount = Math.max(0, Number($('capital').value) || 0);
+  const fee = amount * 0.001;
+  $('target').textContent = '+' + fmt(amount * 0.007) + '원';
+  $('stop').textContent = '-' + fmt(amount * 0.005) + '원';
+  $('fees').textContent = '약 ' + fmt(fee) + '원';
+  $('net').textContent = '약 +' + fmt(amount * 0.007 - fee) + '원';
+  $('netloss').textContent = '약 -' + fmt(amount * 0.005 + fee) + '원';
+}
+
+async function cycle(){
+  await refreshSelected();
+  await scanTop20();
+}
+
+function schedule(){
+  if(timer) clearInterval(timer);
+  if(autoOn) timer = setInterval(cycle, 20000);
+}
+
+$('refresh').addEventListener('click', refreshSelected);
+$('scanTop20').addEventListener('click', scanTop20);
+$('market').addEventListener('change', refreshSelected);
+$('marketSearch').addEventListener('input', renderMarketSelect);
+$('capital').addEventListener('input', calc);
+$('auto').addEventListener('click', () => {
+  autoOn = !autoOn;
+  $('auto').textContent = '자동 새로고침: ' + (autoOn ? '켜짐' : '꺼짐');
+  schedule();
+});
+
+calc();
+cycle();
+schedule();
+</script>
+</body>
+</html>
