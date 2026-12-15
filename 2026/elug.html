@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>나의 인생지도</title>
+<meta name="claude:search" content="인생 연표 페이지. 두 사람의 나이, 학교와 직장, 군복무, 거주지를 시간순으로 보여주고 날짜를 고르면 그때 무엇을 했고 어디 살았는지 알려준다. 간트 차트와 목록 형태의 인생 타임라인.">
+<style>
+:root{--bg:#faf7f2;--card:#fff;--fg:#2a2622;--mut:#8a8178;--line:#e8e1d6;--ac:#c2410c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16130f;--card:#201c17;--fg:#f1ebe2;--mut:#9a9186;--line:#34302a;--ac:#fb923c}}
+:root[data-theme="dark"]{--bg:#16130f;--card:#201c17;--fg:#f1ebe2;--mut:#9a9186;--line:#34302a;--ac:#fb923c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.5}
+.w{max-width:760px;margin:0 auto;padding:18px 14px 60px}
+h1{font-size:24px;margin:6px 0 2px;letter-spacing:-.5px}
+.sub{color:var(--mut);font-size:13px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+.dt{display:flex;gap:6px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.dt input,.dt button,.chip,#q{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;padding:7px 10px}
+.dt button,.chip{cursor:pointer}
+.dt .on,.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.tag{font-size:11px;background:var(--ac);color:#fff;border-radius:6px;padding:1px 6px;margin-left:4px}
+.pc{padding:10px 0;border-top:1px dashed var(--line)}
+.pc:first-of-type{border-top:0}
+.who{font-weight:700;font-size:16px}
+.age{color:var(--mut);font-weight:400;font-size:13px;margin-left:6px}
+.rw{display:flex;align-items:baseline;gap:8px;margin-top:6px;flex-wrap:wrap}
+.rw small{color:var(--mut)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.tabs{display:flex;gap:6px;margin:4px 0 10px;flex-wrap:wrap}
+.sc{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.g{position:relative}
+.gr{position:relative;height:34px;border-bottom:1px solid var(--line)}
+.gl{position:sticky;left:0;z-index:3;width:78px;height:100%;background:var(--card);font-size:11px;line-height:1.2;padding:5px 6px;border-right:1px solid var(--line);color:var(--mut)}
+.b{position:absolute;top:4px;height:26px;border-radius:6px;font-size:10px;color:#fff;overflow:hidden;white-space:nowrap;padding:5px 4px;cursor:pointer;border:1px solid var(--card);opacity:.92}
+.b.f{opacity:.4}
+.ax{position:relative;height:22px;border-bottom:1px solid var(--line);font-size:10px;color:var(--mut)}
+.ax span{position:absolute;top:4px;border-left:1px solid var(--line);padding-left:3px}
+.td{position:absolute;top:0;bottom:0;width:2px;background:var(--ac);z-index:2}
+.leg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mut);margin:10px 2px}
+.it{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.it.now{background:color-mix(in srgb,var(--ac) 10%,transparent);margin:0 -8px;padding:10px 8px;border-radius:10px}
+.it.f{opacity:.55}
+.it b{display:block}
+.it small{color:var(--mut)}
+#q{width:100%;margin-bottom:8px}
+.em{color:var(--mut);padding:20px;text-align:center}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>나의 인생지도</h1>
+<div class="sub">날짜를 고르면 그때의 나이, 하는 일, 사는 곳을 보여줍니다.</div>
+
+<div class="card">
+  <div class="dt">
+    <button id="m1">◀ 1년</button>
+    <input type="date" id="d" min="1962-01-01" max="2099-12-31">
+    <button id="p1">1년 ▶</button>
+    <button id="tn" class="on">오늘</button>
+  </div>
+  <div id="hero"></div>
+</div>
+
+<div class="tabs">
+  <button class="chip on" data-v="g">한눈에</button>
+  <button class="chip" data-v="l">연표</button>
+</div>
+
+<div id="vg">
+  <div class="sc"><div class="g" id="g"></div></div>
+  <div class="leg" id="leg"></div>
+  <div class="sub">막대를 누르면 그 시기로 이동합니다.</div>
+</div>
+
+<div id="vl" hidden>
+  <div class="tabs" id="pp"></div>
+  <div class="tabs">
+    <button class="chip on" data-k="w">하는 일</button>
+    <button class="chip" data-k="r">거주지</button>
+  </div>
+  <input id="q" placeholder="검색 (예: 중학교, 거제, 군인)">
+  <div id="list"></div>
+</div>
+</div>
+
+<script>
+const D={"류홍률":{"w":[["1살",22816,23011],["2살",23012,23376],["3살",23377,23742],["4살",23743,24107],["5살",24108,24472],["6살",24473,24837],["7살",24838,25203],["8살",25204,25262],["초1",25263,25627],["초2",25628,25992],["초3",25993,26358],["초4",26359,26723],["초5",26724,27088],["초6",27089,27453],["중1",27454,27819],["중2",27820,28184],["중3",28185,28549],["고1",28550,28914],["고2",28915,29280],["고3",29281,29645],["대1",29646,30010],["대2",30011,30375],["대3",30376,30741],["대4",30742,31106],["사회생활",31107,31242],["군인",31243,32065],["사회생활",32066,32202],["성포중학교",32203,32932],["한산중학교",32933,33297],["통영중학교(1차)",33298,35123],["산양중학교",35125,36585],["통영중학교(2차)",36586,37680],["마산중학교(1차)",37681,39506],["마산서중학교",39508,40602],["고성동중학교",40603,41698],["동해중학교",41699,43159],["합포중학교",43160,43708],["내동중학교",43709,44255],["안골포중학교",44256,44804],["마산중학교(2차)",44805,45169],["진해중학교",45170,45535],["퇴직 생활",45536,73050]],"r":[["가호리",22816,23875],["용주면 가호리",23876,28549],["진주 상봉서동",28550,29645],["진주",29646,31106],["용주면 가호리",31107,31242],["강원도 양양",31243,32065],["가호리",32066,32202],["거제",32203,32589],["봉평아파트",32590,33702],["동신아파트",33703,37494],["현대아파트",37495,40548],["무학자이",40549,42197],["한성가고파",42198,42858],["호수그린빌",42858,43607],["가포부영아파트",43608,73050]],"b":22816},"최옥임":{"w":[["1살",23876,24120],["2살",24121,24472],["3살",24473,24837],["4살",24838,25203],["5살",25204,25568],["6살",25569,25933],["7살",25934,26298],["8살",26299,26358],["초1",26359,26723],["초2",26724,27088],["초3",27089,27453],["초4",27454,27819],["초5",27820,28184],["초6",28185,28549],["중1",28550,28914],["중2",28915,29280],["중3",29281,29645],["고1",29646,30010],["고2",30011,30375],["고3",30376,30741],["대1",30742,31106],["대2",31107,31471],["석화유치원",31472,31836],["무궁화유치원",31837,32567],["동산유치원",32568,32932],["가사",32933,38776],["합포초등학교",38777,41698],["월영초등학교",41699,43889],["월포초등학교",43891,46387],["퇴직생활",46388,73050]],"r":[["진성면 온수리",23876,29645],["진주",29646,30741],["부산",30742,31836],["창원",31837,32567],["거제",32568,32589],["봉평아파트",32590,33702],["동신아파트",33703,37494],["현대아파트",37495,40548],["무학자이",40549,42197],["한성가고파",42198,42858],["호수그린빌",42858,43607],["가포부영아파트",43608,73050]],"b":23876}};
+const P=Object.keys(D);
+const E0=Date.UTC(1899,11,30),END=73050,Y0=22816;
+const dt=n=>new Date(E0+n*864e5);
+const ser=d=>Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-E0)/864e5);
+const iso=n=>dt(n).toISOString().slice(0,10);
+const fm=n=>n>=END?'현재':dt(n).getUTCFullYear()+'.'+String(dt(n).getUTCMonth()+1).padStart(2,'0');
+const C={kid:['어린 시절','#f59e0b'],school:['학창 시절','#3b82f6'],army:['군복무','#65a30d'],social:['사회생활','#8b5cf6'],work:['근무','#0d9488'],retire:['퇴직','#e11d48'],home:['가사','#a8a29e'],live:['거주','#64748b']};
+function cat(l,k){if(k==='r')return'live';if(/살$/.test(l))return'kid';if(/^(초|중|고|대)\d$/.test(l))return'school';if(l.includes('군인'))return'army';if(l.includes('사회생활'))return'social';if(l.includes('퇴직'))return'retire';if(l.includes('가사'))return'home';return'work'}
+const find=(L,n)=>L.find(x=>x[1]<=n&&n<=x[2]);
+function dur(s,e){const m=Math.round((e-s+1)/30.44),y=Math.floor(m/12),o=m%12;return(y?y+'년 ':'')+(o?o+'개월':'')||'1개월 미만'}
+function age(p,n){const b=dt(D[p].b),c=dt(n);let a=c.getUTCFullYear()-b.getUTCFullYear();if(c.getUTCMonth()*100+c.getUTCDate()<b.getUTCMonth()*100+b.getUTCDate())a--;return[a,c.getUTCFullYear()-b.getUTCFullYear()+1]}
+const today=ser(new Date());
+let cur=today,person=P[0],kind='w';
+const $=s=>document.querySelector(s);
+
+function hero(){
+  $('#d').value=iso(cur);
+  $('#tn').classList.toggle('on',cur===today);
+  $('#hero').innerHTML=P.map(p=>{
+    if(cur<D[p].b)return`<div class="pc"><div class="who">${p}</div><div class="rw"><small>아직 태어나기 전</small></div></div>`;
+    const[m,k]=age(p,cur),w=find(D[p].w,cur),r=find(D[p].r,cur);
+    let h=`<div class="pc"><div class="who">${p}<span class="age">만 ${m}세 · ${k}살</span>${cur>today?'<span class="tag">예정</span>':''}</div>`;
+    if(w)h+=`<div class="rw"><span class="dot" style="background:${C[cat(w[0])][1]}"></span><b>${w[0]}</b><small>${fm(w[1])} ~ ${fm(w[2])} · ${dur(w[1],cur)}째</small></div>`;
+    if(r)h+=`<div class="rw"><span class="dot" style="background:${C.live[1]}"></span><b>${r[0]}</b><small>${fm(r[1])} ~ ${fm(r[2])} · ${dur(r[1],cur)}째</small></div>`;
+    return h+'</div>'}).join('');
+  document.querySelectorAll('.td').forEach(e=>e.style.left=pos(cur)+78+'px');
+}
+const YW=18,G0=Y0-30,pos=n=>(n-G0)/365.25*YW;
+function gantt(){
+  const last=2030,W=pos(ser(new Date(last,0,1)))+78;
+  let h=`<div style="width:${W}px"><div class="ax"><div class="gl" style="position:absolute;height:22px"></div>`;
+  for(let y=1965;y<=last;y+=5)h+=`<span style="left:${pos(ser(new Date(y,0,1)))+78}px">${y}</span>`;
+  h+='</div>';
+  P.forEach(p=>['w','r'].forEach(k=>{
+    h+=`<div class="gr"><div class="gl">${p}<br>${k==='w'?'하는 일':'거주지'}</div>`;
+    D[p][k].forEach(x=>{const l=pos(x[1])+78,w=Math.max(3,pos(Math.min(x[2],ser(new Date(last,0,1))))-pos(x[1])),c=C[cat(x[0],k)][1];
+      h+=`<div class="b${x[1]>today?' f':''}" data-s="${x[1]}" title="${p}: ${x[0]} (${fm(x[1])}~${fm(x[2])})" style="left:${l}px;width:${w}px;background:${c}">${w>46?x[0]:''}</div>`});
+    h+='</div>'}));
+  $('#g').innerHTML=h+'<div class="td"></div></div>';
+  $('#g').onclick=e=>{const b=e.target.closest('.b');if(b){cur=+b.dataset.s;hero();scrollTo({top:0,behavior:'smooth'})}};
+  $('#leg').innerHTML=Object.values(C).map(v=>`<span><span class="dot" style="background:${v[1]}"></span> ${v[0]}</span>`).join('');
+  const sc=$('.sc');sc.scrollLeft=pos(today)-sc.clientWidth/2+78;
+}
+function list(){
+  const q=$('#q').value.trim(),L=D[person][kind].filter(x=>!q||x[0].includes(q));
+  $('#list').innerHTML=L.length?L.map(x=>{const now=x[1]<=today&&today<=x[2],c=C[cat(x[0],kind)];
+    return`<div class="it${now?' now':''}${x[1]>today?' f':''}"><span class="dot" style="background:${c[1]};margin-top:7px"></span><div><b>${x[0]}${now?'<span class="tag">지금</span>':''}${x[1]>today?'<span class="tag">예정</span>':''}</b><small>${fm(x[1])} ~ ${fm(x[2])}${x[2]<END?' · '+dur(x[1],x[2]):''} · 만 ${age(person,x[1])[0]}세 시작 · ${c[0]}</small></div></div>`}).join(''):'<div class="em">결과가 없습니다</div>';
+}
+$('#d').onchange=e=>{const d=e.target.valueAsDate;if(d){cur=Math.round((d-E0)/864e5);hero()}};
+$('#m1').onclick=()=>{cur=ser(new Date(dt(cur).getUTCFullYear()-1,dt(cur).getUTCMonth(),dt(cur).getUTCDate()));hero()};
+$('#p1').onclick=()=>{cur=ser(new Date(dt(cur).getUTCFullYear()+1,dt(cur).getUTCMonth(),dt(cur).getUTCDate()));hero()};
+$('#tn').onclick=()=>{cur=today;hero()};
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on',x===b));$('#vg').hidden=b.dataset.v!=='g';$('#vl').hidden=b.dataset.v!=='l'});
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{kind=b.dataset.k;document.querySelectorAll('[data-k]').forEach(x=>x.classList.toggle('on',x===b));list()});
+$('#pp').innerHTML=P.map((p,i)=>`<button class="chip${i?'':' on'}" data-p="${p}">${p}</button>`).join('');
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{person=b.dataset.p;document.querySelectorAll('[data-p]').forEach(x=>x.classList.toggle('on',x===b));list()});
+$('#q').oninput=list;
+gantt();hero();list();
+</script>
+</body>
+</html>
