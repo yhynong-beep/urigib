@@ -1,1184 +1,261 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>나의 인생지도</title>
-<style>
-:root {
-  --bg: #faf7f2;
-  --card: #ffffff;
-  --fg: #26221e;
-  --mut: #6b635b;
-  --line: #e5ddd0;
-  --ac: #c2410c;
-  --ac-soft: rgba(194, 65, 12, 0.10);
-  --hong: #1e40af;
-  --hong-soft: rgba(30, 64, 175, 0.10);
-  --ok: #065f46;
-  --ok-soft: rgba(6, 95, 70, 0.10);
-  --shadow: 0 2px 10px rgba(38, 34, 30, 0.05);
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #15120e;
-    --card: #211c16;
-    --fg: #f5efe6;
-    --mut: #b5aba0;
-    --line: #383128;
-    --ac: #fb923c;
-    --ac-soft: rgba(251, 146, 60, 0.16);
-    --hong: #60a5fa;
-    --hong-soft: rgba(96, 165, 250, 0.16);
-    --ok: #34d399;
-    --ok-soft: rgba(52, 211, 153, 0.16);
-    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #15120e;
-  --card: #211c16;
-  --fg: #f5efe6;
-  --mut: #b5aba0;
-  --line: #383128;
-  --ac: #fb923c;
-  --ac-soft: rgba(251, 146, 60, 0.16);
-  --hong: #60a5fa;
-  --hong-soft: rgba(96, 165, 250, 0.16);
-  --ok: #34d399;
-  --ok-soft: rgba(52, 211, 153, 0.16);
-  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
-}
-html {
-  scroll-padding-top: env(safe-area-inset-top, 0px);
-  -webkit-text-size-adjust: 100%;
-}
-* {
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
-}
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--fg);
-  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
-  font-size: 16px;
-  line-height: 1.55;
-  overflow-x: hidden;
-}
-.wrap {
-  max-width: 780px;
-  margin: 0 auto;
-  padding: 14px 14px 88px;
-}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>인생 기록 - 그때 그 시절 / 한눈에 연표 / 인생 지도 차트</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-/* 헤더 */
-.top-bar {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-h1 {
-  font-size: 25px;
-  font-weight: 800;
-  margin: 0;
-  letter-spacing: -0.6px;
-  line-height: 1.2;
-}
-.sub {
-  color: var(--mut);
-  font-size: 13.5px;
-  margin-top: 4px;
-}
-.theme-btn {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 40px;
-  padding: 8px 12px;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  background: var(--card);
-  color: var(--fg);
-  font: inherit;
-  font-size: 13.5px;
-  font-weight: 600;
-  cursor: pointer;
-  box-shadow: var(--shadow);
-}
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background-color: #faf7f2;
+      color: #222222;
+      line-height: 1.6;
+    }
 
-/* 메인 탭 */
-.main-tabs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 14px;
-}
-.main-tab {
-  min-height: 48px;
-  padding: 10px 6px;
-  border-radius: 14px;
-  border: 1.5px solid var(--line);
-  background: var(--card);
-  color: var(--fg);
-  font: inherit;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: var(--shadow);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  line-height: 1.25;
-}
-.main-tab.active {
-  background: var(--ac);
-  border-color: var(--ac);
-  color: #ffffff;
-}
+    /* 상단 제목 영역 (스크롤 시 위로 자연스럽게 올라감) */
+    .page-header {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 24px 16px 12px;
+      text-align: center;
+    }
 
-/* 카드 */
-.card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 16px;
-  margin-bottom: 14px;
-  box-shadow: var(--shadow);
-}
-.card-title {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--mut);
-  margin: 0 0 10px;
-}
+    .page-header h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: #1a1a1a;
+      margin-bottom: 6px;
+    }
 
-/* 날짜 선택 컨트롤 */
-.date-row {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  align-items: center;
-}
-.date-row select,
-.date-row input[type="date"] {
-  min-height: 46px;
-  padding: 8px 10px;
-  border-radius: 12px;
-  border: 1.5px solid var(--line);
-  background: var(--bg);
-  color: var(--fg);
-  font: inherit;
-  font-size: 16px;
-  font-weight: 600;
-}
-.date-row select.y-sel { flex: 1.2 1 105px; }
-.date-row select.m-sel { flex: 0.9 1 82px; }
-.date-row select.d-sel { flex: 0.9 1 82px; }
-.date-row input[type="date"] { flex: 1.3 1 145px; }
+    .page-header p {
+      font-size: 16px;
+      color: #555555;
+    }
 
-.btn-today {
-  min-height: 46px;
-  padding: 8px 14px;
-  border-radius: 12px;
-  border: 1.5px solid var(--ac);
-  background: var(--ac-soft);
-  color: var(--ac);
-  font: inherit;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.btn-today:active {
-  background: var(--ac);
-  color: #fff;
-}
-.picked-date-banner {
-  margin-top: 12px;
-  padding: 10px 14px;
-  border-radius: 12px;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  font-size: 15.5px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.badge-now {
-  background: var(--ac);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 700;
-  padding: 3px 9px;
-  border-radius: 999px;
-}
+    /* ★ 핵심: 화면을 올려도 사라지지 않고 상단에 고정되는 메뉴 바 */
+    .sticky-nav-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      background-color: #faf7f2;
+      border-bottom: 1px solid #e6dfd5;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
 
-/* 인물 스냅샷 카드 */
-.person-box {
-  border-radius: 16px;
-  padding: 16px;
-  border: 1.5px solid var(--line);
-  background: var(--card);
-  margin-bottom: 12px;
-  box-shadow: var(--shadow);
-}
-.person-box.hong { border-left: 6px solid var(--hong); }
-.person-box.ok { border-left: 6px solid var(--ok); }
-.person-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 12px;
-}
-.person-name {
-  font-size: 20px;
-  font-weight: 800;
-}
-.person-box.hong .person-name { color: var(--hong); }
-.person-box.ok .person-name { color: var(--ok); }
-.person-age {
-  font-size: 15.5px;
-  font-weight: 700;
-  color: var(--fg);
-}
-.info-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 9px 0;
-}
-.info-item + .info-item {
-  border-top: 1px dashed var(--line);
-}
-.info-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  flex: none;
-  margin-top: 6px;
-}
-.info-label {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--mut);
-  display: block;
-}
-.info-main {
-  font-size: 17.5px;
-  font-weight: 700;
-  color: var(--fg);
-  line-height: 1.35;
-}
-.info-period {
-  font-size: 13.5px;
-  color: var(--mut);
-  margin-top: 2px;
-}
+    .tab-menu-bar {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      padding: 12px 14px;
+    }
 
-/* 연표 탭 */
-.filter-bar {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 10px;
-}
-.chip {
-  min-height: 40px;
-  padding: 8px 13px;
-  border-radius: 999px;
-  border: 1.5px solid var(--line);
-  background: var(--card);
-  color: var(--fg);
-  font: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.chip.on {
-  background: var(--ac);
-  border-color: var(--ac);
-  color: #fff;
-}
-.search-input {
-  width: 100%;
-  min-height: 46px;
-  padding: 10px 14px;
-  border-radius: 12px;
-  border: 1.5px solid var(--line);
-  background: var(--card);
-  color: var(--fg);
-  font: inherit;
-  font-size: 16px;
-  margin-bottom: 12px;
-}
-.tl-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
-}
-.tl-item:last-child { border-bottom: 0; }
-.tl-item.now {
-  background: var(--ac-soft);
-  margin: 0 -10px;
-  padding: 12px 10px;
-  border-radius: 12px;
-  border-bottom: 0;
-}
-.tl-item.future { opacity: 0.6; }
-.tl-badge {
-  flex: none;
-  font-size: 12px;
-  font-weight: 700;
-  padding: 4px 8px;
-  border-radius: 8px;
-  color: #fff;
-  min-width: 68px;
-  text-align: center;
-  margin-top: 2px;
-}
-.tl-body { flex: 1; min-width: 0; }
-.tl-title {
-  font-size: 16.5px;
-  font-weight: 700;
-  color: var(--fg);
-  word-break: keep-all;
-}
-.tl-meta {
-  font-size: 13.5px;
-  color: var(--mut);
-  margin-top: 2px;
-}
-.tl-go {
-  flex: none;
-  min-height: 36px;
-  padding: 6px 10px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  color: var(--fg);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  align-self: center;
-}
+    .tab-btn {
+      flex: 1;
+      min-height: 58px;
+      padding: 10px 6px;
+      border-radius: 16px;
+      border: 1.5px solid #dfd9cf;
+      background-color: #ffffff;
+      color: #1f1f1f;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.25;
+      word-break: keep-all; /* 단어 중간이 어색하게 끊기지 않도록 방지 */
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
 
-/* 간트 차트 탭 */
-.gantt-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 10px;
-}
-.zoom-group {
-  display: flex;
-  gap: 8px;
-}
-.gantt-selected {
-  background: var(--bg);
-  border: 1.5px solid var(--line);
-  border-radius: 14px;
-  padding: 12px 14px;
-  margin-bottom: 10px;
-  font-size: 15px;
-}
-.gantt-selected strong {
-  font-size: 16.5px;
-  display: block;
-  margin-bottom: 3px;
-}
-.gantt-selected .btn-jump {
-  margin-top: 8px;
-  min-height: 38px;
-  padding: 6px 12px;
-  border-radius: 10px;
-  border: 0;
-  background: var(--ac);
-  color: #fff;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.sc {
-  overflow-x: auto;
-  overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
-  border: 1.5px solid var(--line);
-  border-radius: 14px;
-  background: var(--card);
-  touch-action: pan-x;
-}
-.g { position: relative; }
-.gr {
-  position: relative;
-  height: 52px;
-  border-bottom: 1px solid var(--line);
-}
-.gl {
-  position: sticky;
-  left: 0;
-  z-index: 4;
-  width: 82px;
-  height: 100%;
-  background: var(--card);
-  font-size: 12px;
-  line-height: 1.25;
-  padding: 6px 6px;
-  border-right: 1.5px solid var(--line);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-.b {
-  position: absolute;
-  top: 4px;
-  height: 44px;
-  border-radius: 8px;
-  font-size: 11.5px;
-  font-weight: 600;
-  line-height: 1.15;
-  color: #ffffff;
-  overflow: hidden;
-  padding: 3px 4px;
-  cursor: pointer;
-  border: 1.5px solid var(--card);
-  opacity: 0.94;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  word-break: break-all;
-}
-.b.v {
-  writing-mode: vertical-rl;
-  font-size: 10px;
-  padding: 2px 0;
-  line-height: 1.05;
-}
-.b.selected-bar {
-  outline: 3px solid var(--fg);
-  outline-offset: -1px;
-  z-index: 3;
-  opacity: 1;
-}
-.b.f { opacity: 0.45; }
-.ax {
-  position: relative;
-  height: 42px;
-  border-bottom: 1.5px solid var(--line);
-  font-size: 11px;
-  color: var(--mut);
-}
-.ax span {
-  position: absolute;
-  top: 4px;
-  border-left: 1px solid var(--line);
-  padding-left: 3px;
-}
-.td {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 2.5px;
-  background: var(--ac);
-  z-index: 3;
-}
-.ax .mo {
-  top: 20px;
-  font-size: 9px;
-  color: var(--mut);
-  font-weight: 500;
-}
-.ax .dy {
-  top: 30px;
-  font-size: 8px;
-  color: var(--mut);
-  padding-left: 1px;
-}
-.leg {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 14px;
-  font-size: 13px;
-  color: var(--mut);
-  margin: 12px 2px 0;
-}
-.leg-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.empty {
-  color: var(--mut);
-  padding: 28px 12px;
-  text-align: center;
-  font-size: 15.5px;
-}
-.hidden { display: none !important; }
-</style>
+    .tab-btn:hover {
+      border-color: #c94a16;
+    }
+
+    /* 선택된 메뉴 스타일 (첨부 이미지의 주황/적갈색 버튼) */
+    .tab-btn.active {
+      background-color: #c94a16;
+      border-color: #c94a16;
+      color: #ffffff;
+      box-shadow: 0 3px 8px rgba(201, 74, 22, 0.25);
+    }
+
+    /* 본문 영역 */
+    .content-container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 20px 14px 60px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* 본문 카드 예시 스타일 (스크롤 테스트용) */
+    .card {
+      background-color: #ffffff;
+      border: 1.5px solid #e5dfd5;
+      border-radius: 18px;
+      padding: 22px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .card-badge {
+      display: inline-block;
+      background-color: #f4ebe1;
+      color: #a63a0e;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    .card h2 {
+      font-size: 21px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #1a1a1a;
+    }
+
+    .card p {
+      font-size: 17px;
+      color: #333333;
+    }
+
+    /* 스마트폰 작은 화면 대응 */
+    @media (max-width: 420px) {
+      .tab-menu-bar {
+        gap: 6px;
+        padding: 10px 10px;
+      }
+      .tab-btn {
+        font-size: 15px;
+        min-height: 52px;
+        padding: 8px 4px;
+        border-radius: 14px;
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="top-bar">
-    <div>
-      <h1>나의 인생지도</h1>
-      <div class="sub">류홍률 · 최옥임의 나이, 학교·직장·군복무, 거주지 기록</div>
+
+  <!-- 상단 타이틀 영역 -->
+  <header class="page-header">
+    <h1>우리의 발자취</h1>
+    <p>화면을 아래로 내려도 위쪽 메뉴는 항상 고정됩니다</p>
+  </header>
+
+  <!-- ★ 상단 고정 메뉴 영역 -->
+  <nav class="sticky-nav-wrapper" aria-label="주요 메뉴">
+    <div class="tab-menu-bar">
+      <button type="button" class="tab-btn active" onclick="openTab('tab1', this)">그때 그 시절</button>
+      <button type="button" class="tab-btn" onclick="openTab('tab2', this)">한눈에 연표</button>
+      <button type="button" class="tab-btn" onclick="openTab('tab3', this)">인생 지도 차트</button>
     </div>
-    <button class="theme-btn" id="themeBtn" type="button" aria-label="화면 밝기 전환">🌓 화면밝기</button>
-  </div>
+  </nav>
 
-  <div class="main-tabs" role="tablist">
-    <button class="main-tab active" id="tabSnap" type="button" role="tab" aria-selected="true">그때 그 시절</button>
-    <button class="main-tab" id="tabList" type="button" role="tab" aria-selected="false">한눈에 연표</button>
-    <button class="main-tab" id="tabGantt" type="button" role="tab" aria-selected="false">인생 지도 차트</button>
-  </div>
+  <!-- 본문 영역 -->
+  <main class="content-container">
 
-  <!-- 1. 그때 그 시절 -->
-  <section id="viewSnap">
-    <div class="card">
-      <div class="card-title">날짜를 고르면 그날의 나이와 생활을 보여줍니다</div>
-      <div class="date-row">
-        <select id="selY" class="y-sel" aria-label="연도 선택"></select>
-        <select id="selM" class="m-sel" aria-label="월 선택"></select>
-        <select id="selD" class="d-sel" aria-label="일 선택"></select>
-        <input type="date" id="inpDate" aria-label="달력에서 날짜 선택">
-        <button class="btn-today" id="btnToday" type="button">오늘로</button>
+    <!-- 1번 탭: 그때 그 시절 -->
+    <section id="tab1" class="tab-panel active">
+      <div class="card">
+        <span class="card-badge">1970년대 ~ 1980년대</span>
+        <h2>어린 시절의 골목길과 학교</h2>
+        <p>이곳에 '그때 그 시절'의 사진과 이야기를 넣으시면 됩니다. 화면을 아래로 길게 스크롤해도 상단 메뉴는 사라지지 않고 항상 제자리에 붙어 있습니다.</p>
       </div>
-      <div class="picked-date-banner" id="pickedBanner"></div>
-    </div>
-
-    <div id="snapCards"></div>
-  </section>
-
-  <!-- 2. 한눈에 연표 -->
-  <section id="viewList" class="hidden">
-    <div class="card">
-      <div class="filter-bar" id="personChips"></div>
-      <div class="filter-bar" id="kindChips"></div>
-      <input type="search" id="searchBox" class="search-input" placeholder="학교, 직장, 지역, 아파트 이름 검색 (예: 통영중학교, 가포부영)">
-      <div id="timelineList"></div>
-    </div>
-  </section>
-
-  <!-- 3. 인생 지도 차트 -->
-  <section id="viewGantt" class="hidden">
-    <div class="card">
-      <div class="gantt-toolbar">
-        <div class="zoom-group">
-          <button class="chip" id="zo" type="button">－ 축소</button>
-          <button class="chip" id="zi" type="button">＋ 확대</button>
-          <button class="chip" id="zToday" type="button">오늘 위치로</button>
-        </div>
-        <span class="sub" style="margin:0">막대를 누르면 상세가 보입니다</span>
+      <div class="card">
+        <span class="card-badge">1990년대</span>
+        <h2>청춘과 새로운 출발</h2>
+        <p>스크롤 테스트를 위한 예시 카드입니다. 기존에 작성하신 내용을 각 섹션 안에 넣어주세요.</p>
       </div>
-
-      <div class="gantt-selected" id="ganttInfo">
-        <strong>차트 막대를 눌러보세요</strong>
-        <span>선택한 구간의 기간과 두 분의 당시 나이를 보여줍니다.</span>
+      <div class="card">
+        <span class="card-badge">2000년대</span>
+        <h2>가족과 함께한 소중한 순간들</h2>
+        <p>내용이 길어져도 언제든 위쪽 버튼을 눌러 다른 탭으로 바로 이동할 수 있습니다.</p>
       </div>
-
-      <div class="sc" id="ganttScroll">
-        <div class="g" id="g"></div>
+      <div class="card">
+        <span class="card-badge">2010년대</span>
+        <h2>땀 흘려 일군 보람찬 날들</h2>
+        <p>스마트폰에서도 큰 글씨와 선명한 테두리로 편안하게 읽을 수 있도록 구성했습니다.</p>
       </div>
-
-      <div class="leg" id="ganttLegend"></div>
-    </div>
-  </section>
-</div>
-
-<script>
-const D = {
-  "류홍률": {
-    "w": [
-      ["1살", 22816, 23011], ["2살", 23012, 23376], ["3살", 23377, 23742], ["4살", 23743, 24107],
-      ["5살", 24108, 24472], ["6살", 24473, 24837], ["7살", 24838, 25203], ["8살", 25204, 25262],
-      ["초1", 25263, 25627], ["초2", 25628, 25992], ["초3", 25993, 26358], ["초4", 26359, 26723],
-      ["초5", 26724, 27088], ["초6", 27089, 27453], ["중1", 27454, 27819], ["중2", 27820, 28184],
-      ["중3", 28185, 28549], ["고1", 28550, 28914], ["고2", 28915, 29280], ["고3", 29281, 29645],
-      ["대1", 29646, 30010], ["대2", 30011, 30375], ["대3", 30376, 30741], ["대4", 30742, 31106],
-      ["사회생활", 31107, 31242], ["군인", 31243, 32065], ["사회생활", 32066, 32202],
-      ["성포중학교", 32203, 32932], ["한산중학교", 32933, 33297], ["통영중학교(1차)", 33298, 35123],
-      ["산양중학교", 35125, 36585], ["통영중학교(2차)", 36586, 37680], ["마산중학교(1차)", 37681, 39506],
-      ["마산서중학교", 39508, 40602], ["고성동중학교", 40603, 41698], ["동해중학교", 41699, 43159],
-      ["합포중학교", 43160, 43708], ["내동중학교", 43709, 44255], ["안골포중학교", 44256, 44804],
-      ["마산중학교(2차)", 44805, 45169], ["진해중학교", 45170, 45535], ["퇴직 생활", 45536, 73050]
-    ],
-    "r": [
-      ["가호리", 22816, 23875], ["용주면 가호리", 23876, 28549], ["진주 상봉서동", 28550, 29645],
-      ["진주", 29646, 31106], ["용주면 가호리", 31107, 31242], ["강원도 양양", 31243, 32065],
-      ["가호리", 32066, 32202], ["거제", 32203, 32589], ["봉평아파트", 32590, 33702],
-      ["동신아파트", 33703, 37494], ["현대아파트", 37495, 40548], ["무학자이", 40549, 42197],
-      ["한성가고파", 42198, 42858], ["호수그린빌", 42858, 43607], ["가포부영아파트", 43608, 73050]
-    ],
-    "b": 22816
-  },
-  "최옥임": {
-    "w": [
-      ["1살", 23876, 24120], ["2살", 24121, 24472], ["3살", 24473, 24837], ["4살", 24838, 25203],
-      ["5살", 25204, 25568], ["6살", 25569, 25933], ["7살", 25934, 26298], ["8살", 26299, 26358],
-      ["초1", 26359, 26723], ["초2", 26724, 27088], ["초3", 27089, 27453], ["초4", 27454, 27819],
-      ["초5", 27820, 28184], ["초6", 28185, 28549], ["중1", 28550, 28914], ["중2", 28915, 29280],
-      ["중3", 29281, 29645], ["고1", 29646, 30010], ["고2", 30011, 30375], ["고3", 30376, 30741],
-      ["대1", 30742, 31106], ["대2", 31107, 31471], ["석화유치원", 31472, 31836],
-      ["무궁화유치원", 31837, 32567], ["동산유치원", 32568, 32932], ["가사", 32933, 38776],
-      ["합포초등학교", 38777, 41698], ["월영초등학교", 41699, 43889], ["월포초등학교", 43891, 46387],
-      ["퇴직생활", 46388, 73050]
-    ],
-    "r": [
-      ["진성면 온수리", 23876, 29645], ["진주", 29646, 30741], ["부산", 30742, 31836],
-      ["창원", 31837, 32567], ["거제", 32568, 32589], ["봉평아파트", 32590, 33702],
-      ["동신아파트", 33703, 37494], ["현대아파트", 37495, 40548], ["무학자이", 40549, 42197],
-      ["한성가고파", 42198, 42858], ["호수그린빌", 42858, 43607], ["가포부영아파트", 43608, 73050]
-    ],
-    "b": 23876
-  }
-};
-
-const P = Object.keys(D);
-const E0 = Date.UTC(1899, 11, 30), END = 73050, Y0 = 22816;
-const dt = n => new Date(E0 + n * 864e5);
-const ser = d => Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - E0) / 864e5);
-const iso = n => {
-  const x = dt(Math.max(Y0, Math.min(END, n)));
-  return x.getUTCFullYear() + "-" + String(x.getUTCMonth() + 1).padStart(2, "0") + "-" + String(x.getUTCDate()).padStart(2, "0");
-};
-const fm = n => n >= END ? "현재" : dt(n).getUTCFullYear() + "." + String(dt(n).getUTCMonth() + 1).padStart(2, "0");
-const fd = n => n >= END ? "현재" : dt(n).getUTCFullYear() + "." + String(dt(n).getUTCMonth() + 1).padStart(2, "0") + "." + String(dt(n).getUTCDate()).padStart(2, "0");
-const koDate = n => {
-  const x = dt(n);
-  return `${x.getUTCFullYear()}년 ${x.getUTCMonth() + 1}월 ${x.getUTCDate()}일`;
-};
-
-const CAT_COLORS = {
-  "어린 시절": "#f59e0b",
-  "초등학교": "#0ea5e9",
-  "중학교": "#3b82f6",
-  "고등학교": "#6366f1",
-  "대학교": "#a855f7",
-  "군복무": "#65a30d",
-  "사회생활": "#ec4899",
-  "유치원 근무": "#14b8a6",
-  "초등학교 근무": "#0d9488",
-  "중학교 근무": "#0f766e",
-  "가사": "#78716c",
-  "퇴직": "#e11d48",
-  "거주": "#64748b"
-};
-const SN = { 초: "초등학교", 중: "중학교", 고: "고등학교", 대: "대학교" };
-
-function cat(l, k) {
-  if (k === "r") return "거주";
-  if (/살$/.test(l)) return "어린 시절";
-  const m = l.match(/^(초|중|고|대)\d$/);
-  if (m) return SN[m[1]];
-  if (l.includes("군인")) return "군복무";
-  if (l.includes("사회생활")) return "사회생활";
-  if (l.includes("퇴직")) return "퇴직";
-  if (l.includes("가사")) return "가사";
-  if (l.includes("유치원")) return "유치원 근무";
-  if (l.includes("초등학교")) return "초등학교 근무";
-  return "중학교 근무";
-}
-
-function fullLabel(l) {
-  const m = l.match(/^(초|중|고|대)(\d)$/);
-  return m ? `${SN[m[1]]} ${m[2]}학년` : l;
-}
-
-function stg(p) {
-  const o = [];
-  D[p].w.forEach(x => {
-    const n = cat(x[0], "w"), L = o[o.length - 1];
-    if (L && L[0] === n && x[1] <= L[2] + 3) L[2] = x[2];
-    else o.push([n, x[1], x[2]]);
-  });
-  return o;
-}
-
-function findItem(list, n) {
-  if (!list || !list.length) return null;
-  const hit = list.find(x => x[1] <= n && n <= x[2]);
-  if (hit) return hit;
-  if (n < list[0][1]) return list[0];
-  return list[list.length - 1];
-}
-
-function dur(s, e) {
-  const m = Math.round((e - s + 1) / 30.44);
-  const y = Math.floor(m / 12);
-  const o = m % 12;
-  return (y ? y + "년 " : "") + (o ? o + "개월" : "") || "1개월 미만";
-}
-
-function age(p, n) {
-  const b = dt(D[p].b), c = dt(n);
-  let man = c.getUTCFullYear() - b.getUTCFullYear();
-  if (c.getUTCMonth() * 100 + c.getUTCDate() < b.getUTCMonth() * 100 + b.getUTCDate()) man--;
-  const kor = c.getUTCFullYear() - b.getUTCFullYear() + 1;
-  return { man: Math.max(0, man), kor: Math.max(1, kor) };
-}
-
-const today = Math.max(Y0, Math.min(END, ser(new Date())));
-let cur = today;
-let activeTab = "snap";
-let filterPerson = "전체";
-let filterKind = "all";
-let searchText = "";
-let YW = 42;
-let selectedGantt = null;
-
-const $ = s => document.querySelector(s);
-
-/* 테마 전환 */
-function applyTheme(mode) {
-  if (mode === "light" || mode === "dark") {
-    document.documentElement.setAttribute("data-theme", mode);
-    try { localStorage.setItem("life_map_theme", mode); } catch (e) {}
-  } else {
-    document.documentElement.removeAttribute("data-theme");
-    try { localStorage.removeItem("life_map_theme"); } catch (e) {}
-  }
-}
-try {
-  const savedTheme = localStorage.getItem("life_map_theme");
-  if (savedTheme === "light" || savedTheme === "dark") applyTheme(savedTheme);
-} catch (e) {}
-
-$("#themeBtn").onclick = () => {
-  const curTheme = document.documentElement.getAttribute("data-theme");
-  const isDarkNow = curTheme === "dark" || (!curTheme && window.matchMedia("(prefers-color-scheme: dark)").matches);
-  applyTheme(isDarkNow ? "light" : "dark");
-};
-
-/* 탭 전환 */
-function setTab(tab) {
-  activeTab = tab;
-  ["snap", "list", "gantt"].forEach(t => {
-    const cap = t[0].toUpperCase() + t.slice(1);
-    $("#tab" + cap).classList.toggle("active", t === tab);
-    $("#tab" + cap).setAttribute("aria-selected", String(t === tab));
-    $("#view" + cap).classList.toggle("hidden", t !== tab);
-  });
-  if (tab === "snap") renderSnap();
-  if (tab === "list") renderList();
-  if (tab === "gantt") {
-    gantt();
-    scrollGanttTo(selectedGantt ? selectedGantt.s : cur);
-  }
-}
-$("#tabSnap").onclick = () => setTab("snap");
-$("#tabList").onclick = () => setTab("list");
-$("#tabGantt").onclick = () => setTab("gantt");
-
-/* 날짜 선택기 초기화 및 동기화 */
-function initDateSelectors() {
-  const ySel = $("#selY"), mSel = $("#selM"), dSel = $("#selD");
-  for (let y = 1962; y <= 2099; y++) {
-    const op = document.createElement("option");
-    op.value = y;
-    op.textContent = y + "년";
-    ySel.appendChild(op);
-  }
-  for (let m = 1; m <= 12; m++) {
-    const op = document.createElement("option");
-    op.value = m;
-    op.textContent = m + "월";
-    mSel.appendChild(op);
-  }
-  function refillDays(y, m, keepDay) {
-    const maxD = new Date(y, m, 0).getDate();
-    dSel.innerHTML = "";
-    for (let d = 1; d <= maxD; d++) {
-      const op = document.createElement("option");
-      op.value = d;
-      op.textContent = d + "일";
-      dSel.appendChild(op);
-    }
-    dSel.value = String(Math.min(keepDay || 1, maxD));
-  }
-  refillDays(2026, 12, 15);
-
-  function syncFromSelectors() {
-    const y = Number(ySel.value), m = Number(mSel.value), d = Number(dSel.value);
-    const n = Math.max(Y0, Math.min(END, ser(new Date(y, m - 1, d))));
-    setCurrentDate(n, "sel");
-  }
-  ySel.onchange = () => {
-    refillDays(Number(ySel.value), Number(mSel.value), Number(dSel.value));
-    syncFromSelectors();
-  };
-  mSel.onchange = () => {
-    refillDays(Number(ySel.value), Number(mSel.value), Number(dSel.value));
-    syncFromSelectors();
-  };
-  dSel.onchange = syncFromSelectors;
-
-  $("#inpDate").onchange = e => {
-    if (!e.target.value) return;
-    const parts = e.target.value.split("-").map(Number);
-    if (parts.length !== 3) return;
-    const n = Math.max(Y0, Math.min(END, ser(new Date(parts[0], parts[1] - 1, parts[2]))));
-    setCurrentDate(n, "inp");
-  };
-
-  $("#btnToday").onclick = () => setCurrentDate(today, "all");
-}
-
-function setCurrentDate(n, source = "all") {
-  cur = Math.max(Y0, Math.min(END, n));
-  const d = dt(cur);
-  const y = d.getUTCFullYear(), m = d.getUTCMonth() + 1, day = d.getUTCDate();
-  if (source !== "sel") {
-    $("#selY").value = String(y);
-    $("#selM").value = String(m);
-    const maxD = new Date(y, m, 0).getDate();
-    $("#selD").innerHTML = "";
-    for (let k = 1; k <= maxD; k++) {
-      const op = document.createElement("option");
-      op.value = k;
-      op.textContent = k + "일";
-      $("#selD").appendChild(op);
-    }
-    $("#selD").value = String(Math.min(day, maxD));
-  }
-  if (source !== "inp") {
-    $("#inpDate").value = iso(cur);
-  }
-  renderSnap();
-}
-
-/* 그때 그 시절 렌더링 */
-function renderSnap() {
-  const isToday = cur === today;
-  $("#pickedBanner").innerHTML = `
-    <span>📅 ${koDate(cur)}</span>
-    ${isToday ? '<span class="badge-now">오늘 기준</span>' : cur > today ? '<span class="badge-now">미래 시점</span>' : ''}
-  `;
-
-  let html = "";
-  P.forEach(p => {
-    const cls = p === "류홍률" ? "hong" : "ok";
-    const accent = p === "류홍률" ? "var(--hong)" : "var(--ok)";
-    const a = age(p, cur);
-    const wHit = findItem(D[p].w, cur);
-    const rHit = findItem(D[p].r, cur);
-    const wCat = wHit ? cat(wHit[0], "w") : "";
-    const rCat = rHit ? cat(rHit[0], "r") : "";
-    const wColor = CAT_COLORS[wCat] || accent;
-    const rColor = CAT_COLORS[rCat] || accent;
-
-    html += `
-      <div class="person-box ${cls}">
-        <div class="person-head">
-          <span class="person-name">${p}</span>
-          <span class="person-age">만 ${a.man}세 · 한국나이 ${a.kor}세</span>
-        </div>
-        <div class="info-item">
-          <span class="info-dot" style="background:${wColor}"></span>
-          <div>
-            <span class="info-label">하는 일 / 소속 (${wCat})</span>
-            <div class="info-main">${wHit ? fullLabel(wHit[0]) : "기록 없음"}</div>
-            ${wHit ? `<div class="info-period">${fd(wHit[1])} ~ ${fd(wHit[2])} (${dur(wHit[1], wHit[2])})</div>` : ""}
-          </div>
-        </div>
-        <div class="info-item">
-          <span class="info-dot" style="background:${rColor}"></span>
-          <div>
-            <span class="info-label">거주지</span>
-            <div class="info-main">${rHit ? rHit[0] : "기록 없음"}</div>
-            ${rHit ? `<div class="info-period">${fd(rHit[1])} ~ ${fd(rHit[2])} (${dur(rHit[1], rHit[2])})</div>` : ""}
-          </div>
-        </div>
+      <div class="card">
+        <span class="card-badge">2020년대</span>
+        <h2>오늘의 기록과 새로운 시작</h2>
+        <p>메뉴 버튼을 클릭하면 해당 화면으로 전환되며 자동으로 메뉴 위치에 맞춰 스크롤됩니다.</p>
       </div>
-    `;
-  });
-  $("#snapCards").innerHTML = html;
-}
+    </section>
 
-/* 한눈에 연표 렌더링 */
-function initListFilters() {
-  const pBox = $("#personChips");
-  ["전체", ...P].forEach(p => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "chip" + (filterPerson === p ? " on" : "");
-    b.textContent = p;
-    b.onclick = () => {
-      filterPerson = p;
-      initListFilters();
-      renderList();
-    };
-    pBox.appendChild(b);
-  });
-  pBox.innerHTML = "";
-  ["전체", ...P].forEach(p => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "chip" + (filterPerson === p ? " on" : "");
-    b.textContent = p;
-    b.onclick = () => {
-      filterPerson = p;
-      renderListFilterState();
-      renderList();
-    };
-    pBox.appendChild(b);
-  });
+    <!-- 2번 탭: 한눈에 연표 -->
+    <section id="tab2" class="tab-panel">
+      <div class="card">
+        <span class="card-badge">연표 요약</span>
+        <h2>한눈에 보는 주요 연대기</h2>
+        <p>이곳에 연도별 주요 사건과 기록을 정리한 연표 내용을 넣으시면 됩니다.</p>
+      </div>
+      <div class="card">
+        <span class="card-badge">주요 이정표</span>
+        <h2>인생의 전환점</h2>
+        <p>연표 항목들을 카드나 표 형태로 배치해 보세요.</p>
+      </div>
+    </section>
 
-  const kBox = $("#kindChips");
-  kBox.innerHTML = "";
-  [
-    ["all", "전체 구분"],
-    ["w", "하는 일·학교·직장"],
-    ["r", "거주지"]
-  ].forEach(([val, label]) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "chip" + (filterKind === val ? " on" : "");
-    b.textContent = label;
-    b.onclick = () => {
-      filterKind = val;
-      renderListFilterState();
-      renderList();
-    };
-    kBox.appendChild(b);
-  });
+    <!-- 3번 탭: 인생 지도 차트 -->
+    <section id="tab3" class="tab-panel">
+      <div class="card">
+        <span class="card-badge">인생 지도</span>
+        <h2>걸어온 길과 발자취 차트</h2>
+        <p>이곳에 인생 지도 그래프나 지역별·시기별 차트 내용을 넣으시면 됩니다.</p>
+      </div>
+      <div class="card">
+        <span class="card-badge">기록 통계</span>
+        <h2>주요 활동 지역 및 추억의 장소</h2>
+        <p>차트나 지도 이미지를 추가해 풍성하게 꾸밀 수 있습니다.</p>
+      </div>
+    </section>
 
-  $("#searchBox").oninput = e => {
-    searchText = e.target.value.trim().toLowerCase();
-    renderList();
-  };
-}
+  </main>
 
-function renderListFilterState() {
-  $("#personChips").querySelectorAll("button").forEach(b => {
-    b.classList.toggle("on", b.textContent === filterPerson);
-  });
-  $("#kindChips").querySelectorAll("button").forEach(b => {
-    const map = { "전체 구분": "all", "하는 일·학교·직장": "w", "거주지": "r" };
-    b.classList.toggle("on", map[b.textContent] === filterKind);
-  });
-}
+  <script>
+    function openTab(tabId, clickedButton) {
+      // 1. 모든 본문 패널 숨기기
+      const panels = document.querySelectorAll('.tab-panel');
+      panels.forEach(panel => panel.classList.remove('active'));
 
-function renderList() {
-  const rows = [];
-  P.forEach(p => {
-    if (filterPerson !== "전체" && filterPerson !== p) return;
-    ["w", "r"].forEach(k => {
-      if (filterKind !== "all" && filterKind !== k) return;
-      D[p][k].forEach(item => {
-        const title = fullLabel(item[0]);
-        const cName = cat(item[0], k);
-        rows.push({
-          person: p,
-          kind: k,
-          rawTitle: item[0],
-          title,
-          cName,
-          color: CAT_COLORS[cName] || "#64748b",
-          s: item[1],
-          e: item[2]
+      // 2. 모든 탭 버튼 비활성화
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+
+      // 3. 선택한 탭과 버튼 활성화
+      document.getElementById(tabId).classList.add('active');
+      clickedButton.classList.add('active');
+
+      // 4. 탭을 눌렀을 때 본문 시작 위치로 부드럽게 이동 (고정 메뉴 아래쪽 기준)
+      const navWrapper = document.querySelector('.sticky-nav-wrapper');
+      const contentTop = document.querySelector('.content-container').offsetTop - navWrapper.offsetHeight;
+      if (window.scrollY > contentTop) {
+        window.scrollTo({
+          top: contentTop,
+          behavior: 'smooth'
         });
-      });
-    });
-  });
-
-  rows.sort((a, b) => (a.s - b.s) || (a.kind === b.kind ? 0 : a.kind === "w" ? -1 : 1));
-
-  const filtered = rows.filter(r => {
-    if (!searchText) return true;
-    return (
-      r.person.toLowerCase().includes(searchText) ||
-      r.title.toLowerCase().includes(searchText) ||
-      r.rawTitle.toLowerCase().includes(searchText) ||
-      r.cName.toLowerCase().includes(searchText)
-    );
-  });
-
-  if (!filtered.length) {
-    $("#timelineList").innerHTML = '<div class="empty">검색 조건에 맞는 기록이 없습니다.</div>';
-    return;
-  }
-
-  let html = "";
-  filtered.forEach(r => {
-    const isNow = r.s <= today && today <= r.e;
-    const isFuture = r.s > today;
-    const a = age(r.person, r.s);
-    html += `
-      <div class="tl-item${isNow ? " now" : ""}${isFuture ? " future" : ""}">
-        <span class="tl-badge" style="background:${r.color}">${r.person}<br>${r.kind === "r" ? "거주" : r.cName}</span>
-        <div class="tl-body">
-          <div class="tl-title">${r.title}${isNow ? ' <span class="badge-now">현재</span>' : ""}</div>
-          <div class="tl-meta">${fd(r.s)} ~ ${fd(r.e)} (${dur(r.s, r.e)}) · 시작 만 ${a.man}세</div>
-        </div>
-        <button class="tl-go" type="button" data-d="${r.s}">그때 보기</button>
-      </div>
-    `;
-  });
-
-  const box = $("#timelineList");
-  box.innerHTML = html;
-  box.querySelectorAll(".tl-go").forEach(btn => {
-    btn.onclick = () => {
-      setCurrentDate(Number(btn.dataset.d), "all");
-      setTab("snap");
-    };
-  });
-}
-
-/* 간트 차트 */
-const PC = {
-  "류홍률": { w: "#2563eb", r: "#0284c7" },
-  "최옥임": { w: "#059669", r: "#0d9488" }
-};
-const G0 = Y0 - 30;
-const pos = n => (n - G0) / 365.25 * YW;
-
-function dd(y) {
-  let s = "";
-  if (YW < 700) return s;
-  const st = YW >= 1000 ? 5 : 10;
-  for (let m = 0; m < 12; m++) {
-    const n = new Date(y, m + 1, 0).getDate();
-    for (let d = st; d <= n - 3; d += st) {
-      s += `<span class="dy" style="left:${pos(ser(new Date(y, m, d))) + 82}px">${d}</span>`;
+      }
     }
-  }
-  return s;
-}
+  </script>
 
-function mon(y) {
-  let s = "";
-  if (YW < 60) return s;
-  const st = YW >= 160 ? 1 : 3;
-  for (let m = st; m < 12; m += st) {
-    s += `<span class="mo" style="left:${pos(ser(new Date(y, m, 1))) + 82}px">${m + 1}월</span>`;
-  }
-  return s;
-}
-
-function updateGanttInfo() {
-  const box = $("#ganttInfo");
-  if (!selectedGantt) {
-    box.innerHTML = `
-      <strong>차트 막대를 눌러보세요</strong>
-      <span>막대를 터치하면 기간, 길이, 당시 나이를 보여주고 바로 날짜 조회로 이동할 수 있습니다.</span>
-    `;
-    return;
-  }
-  const { person, kind, label, s, e } = selectedGantt;
-  const aStart = age(person, s);
-  const aEnd = age(person, Math.min(e, today));
-  box.innerHTML = `
-    <strong>${person} · ${fullLabel(label)} (${kind === "r" ? "거주지" : "하는 일"})</strong>
-    <div>기간: ${fd(s)} ~ ${fd(e)} (${dur(s, e)}) · 당시 만 ${aStart.man}세${e <= today ? ` → 만 ${aEnd.man}세` : ""}</div>
-    <button class="btn-jump" id="jumpFromGantt" type="button">이 시점(${fd(s)}) '그때 그 시절'로 보기</button>
-  `;
-  $("#jumpFromGantt").onclick = () => {
-    setCurrentDate(s, "all");
-    setTab("snap");
-  };
-}
-
-function gantt() {
-  const last = 2030;
-  const W = pos(ser(new Date(last, 0, 1))) + 82;
-  let h = `<div style="width:${W}px"><div class="ax"><div class="gl" style="position:absolute;height:42px;color:var(--mut)">연도</div>`;
-  for (let y = 1962; y <= last; y++) {
-    const bold = y % 10 === 0 ? ";font-weight:700;color:var(--fg)" : "";
-    const yrText = y % (YW >= 34 ? 1 : YW >= 20 ? 2 : 5) === 0 ? y : "";
-    h += mon(y) + dd(y) + `<span style="left:${pos(ser(new Date(y, 0, 1))) + 82}px${bold}">${yrText}</span>`;
-  }
-  h += "</div>";
-
-  P.forEach(p => {
-    ["w", "r"].forEach(k => {
-      const borderBtm = k === "r" ? ' style="border-bottom:3px solid var(--line)"' : "";
-      const c = PC[p][k];
-      h += `<div class="gr"${borderBtm}><div class="gl" style="border-left:5px solid ${c};color:${c};font-weight:700">${p}<span>${k === "w" ? "하는 일" : "거주지"}</span></div>`;
-      D[p][k].forEach((x, idx) => {
-        const l = pos(x[1]) + 82;
-        const w = Math.max(4, pos(Math.min(x[2], ser(new Date(last, 0, 1)))) - pos(x[1]));
-        const isSel = selectedGantt && selectedGantt.person === p && selectedGantt.kind === k && selectedGantt.idx === idx;
-        const txt = w < 12 ? "" : w >= 86 ? `${x[0]}<br><span style="font-size:9.5px;opacity:.92">${fm(x[1])}~${fm(x[2])}</span>` : x[0];
-        h += `<div class="b${w < 32 ? " v" : ""}${x[1] > today ? " f" : ""}${isSel ? " selected-bar" : ""}" data-p="${p}" data-k="${k}" data-i="${idx}" style="left:${l}px;width:${w}px;background:${c}">${txt}</div>`;
-      });
-      h += "</div>";
-    });
-  });
-
-  $("#g").innerHTML = h + `<div class="td" style="left:${pos(today) + 82}px"></div></div>`;
-
-  $("#g").querySelectorAll(".b").forEach(el => {
-    el.onclick = () => {
-      const p = el.dataset.p, k = el.dataset.k, idx = Number(el.dataset.i);
-      const raw = D[p][k][idx];
-      selectedGantt = { person: p, kind: k, idx, label: raw[0], s: raw[1], e: raw[2] };
-      gantt();
-      updateGanttInfo();
-    };
-  });
-}
-
-function scrollGanttTo(serialVal) {
-  const sc = $("#ganttScroll");
-  if (!sc) return;
-  sc.scrollLeft = Math.max(0, pos(serialVal) - sc.clientWidth / 2 + 82);
-}
-
-function renderLegend() {
-  const items = [
-    { label: "류홍률 · 하는 일/학교/직장", color: PC["류홍률"].w },
-    { label: "류홍률 · 거주지", color: PC["류홍률"].r },
-    { label: "최옥임 · 하는 일/학교/직장", color: PC["최옥임"].w },
-    { label: "최옥임 · 거주지", color: PC["최옥임"].r },
-    { label: "오늘 기준선", color: "var(--ac)" }
-  ];
-  $("#ganttLegend").innerHTML = items.map(it =>
-    `<span class="leg-item"><span class="info-dot" style="margin:0;width:11px;height:11px;background:${it.color}"></span>${it.label}</span>`
-  ).join("");
-}
-
-$("#zi").onclick = () => {
-  const centerSerial = selectedGantt ? selectedGantt.s : cur;
-  YW = Math.min(1200, Math.round(YW * 1.4));
-  gantt();
-  scrollGanttTo(centerSerial);
-};
-$("#zo").onclick = () => {
-  const centerSerial = selectedGantt ? selectedGantt.s : cur;
-  YW = Math.max(16, Math.round(YW / 1.4));
-  gantt();
-  scrollGanttTo(centerSerial);
-};
-$("#zToday").onclick = () => scrollGanttTo(today);
-
-/* 초기 실행 */
-initDateSelectors();
-initListFilters();
-renderLegend();
-setCurrentDate(today, "all");
-renderList();
-gantt();
-updateGanttInfo();
-</script>
 </body>
 </html>
