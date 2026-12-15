@@ -1,103 +1,1238 @@
+```html
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>나의 인생지도</title>
-<meta name="claude:search" content="인생 연표 페이지. 두 사람의 나이, 학교와 직장, 군복무, 거주지를 시간순으로 보여주고 날짜를 고르면 그때 무엇을 했고 어디 살았는지 알려준다. 간트 차트와 목록 형태의 인생 타임라인.">
-<style>
-:root{--bg:#faf7f2;--card:#fff;--fg:#2a2622;--mut:#8a8178;--line:#e8e1d6;--ac:#c2410c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16130f;--card:#201c17;--fg:#f1ebe2;--mut:#9a9186;--line:#34302a;--ac:#fb923c}}
-:root[data-theme="dark"]{--bg:#16130f;--card:#201c17;--fg:#f1ebe2;--mut:#9a9186;--line:#34302a;--ac:#fb923c}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.5}
-.w{max-width:760px;margin:0 auto;padding:18px 14px 60px}
-h1{font-size:24px;margin:6px 0 2px;letter-spacing:-.5px}
-.sub{color:var(--mut);font-size:13px;margin-bottom:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
-.dt{display:flex;gap:6px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
-.dt input,.dt button,.chip,#q{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;padding:7px 10px}
-.dt button,.chip{cursor:pointer}
-.dt .on,.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
-.tag{font-size:11px;background:var(--ac);color:#fff;border-radius:6px;padding:1px 6px;margin-left:4px}
-.pc{padding:10px 0;border-top:1px dashed var(--line)}
-.pc:first-of-type{border-top:0}
-.who{font-weight:700;font-size:16px}
-.age{color:var(--mut);font-weight:400;font-size:13px;margin-left:6px}
-.rw{display:flex;align-items:baseline;gap:8px;margin-top:6px;flex-wrap:wrap}
-.rw small{color:var(--mut)}
-.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
-.tabs{display:flex;gap:6px;margin:4px 0 10px;flex-wrap:wrap}
-.sc{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
-.g{position:relative}
-.gr{position:relative;height:46px;border-bottom:1px solid var(--line)}
-.gl{position:sticky;left:0;z-index:3;width:78px;height:100%;background:var(--card);font-size:11px;line-height:1.2;padding:5px 6px;border-right:1px solid var(--line);color:var(--mut)}
-.b{position:absolute;top:2px;height:42px;border-radius:6px;font-size:10px;line-height:1.15;color:#fff;overflow:hidden;padding:3px;cursor:pointer;border:1px solid var(--card);opacity:.92;word-break:break-all;display:flex;align-items:center;justify-content:center;text-align:center}
-.b.v{writing-mode:vertical-rl;font-size:9px;padding:2px 0;line-height:1}
-.b.s{font-weight:700;font-size:11px;opacity:1}
-.b.v.s{font-size:9px}
-.b.f{opacity:.4}
-.ax{position:relative;height:34px;border-bottom:1px solid var(--line);font-size:10px;color:var(--mut)}
-.ax span{position:absolute;top:4px;border-left:1px solid var(--line);padding-left:3px}
-.td{position:absolute;top:0;bottom:0;width:2px;background:var(--ac);z-index:2}
-.ax .mo{top:19px;font-size:8px;color:var(--mut);font-weight:400}
-.leg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mut);margin:10px 2px}
-.it{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
-.it.now{background:color-mix(in srgb,var(--ac) 10%,transparent);margin:0 -8px;padding:10px 8px;border-radius:10px}
-.it.f{opacity:.55}
-.it b{display:block}
-.it small{color:var(--mut)}
-#q{width:100%;margin-bottom:8px}
-.em{color:var(--mut);padding:20px;text-align:center}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>나의 인생지도</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              bg: '#FAF7F2',
+              card: '#FFFFFF',
+              border: '#E2D9CC',
+              sub: '#6B6257',
+              ink: '#1F1B18',
+              accent: '#C2410C',
+            },
+            darkbg: '#141210',
+            darkcard: '#1F1C19',
+            darkborder: '#36302A',
+            ryu: {
+              DEFAULT: '#1D4ED8',
+              light: '#EFF6FF',
+              border: '#BFDBFE',
+              darkbg: '#172554',
+            },
+            choi: {
+              DEFAULT: '#047857',
+              light: '#ECFDF5',
+              border: '#A7F3D0',
+              darkbg: '#064E3B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #FAF7F2;
+      color: #1F1B18;
+      overflow-x: hidden;
+      word-break: keep-all;
+    }
+    html.dark body {
+      background-color: #141210;
+      color: #F5F0E8;
+    }
+    /* 시니어 친화적 큰 터치 영역 및 스크롤바 정돈 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* 간트 차트 전용 스타일 */
+    .gantt-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      position: relative;
+    }
+    .gantt-bar {
+      position: absolute;
+      top: 4px;
+      height: 52px;
+      border-radius: 8px;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.25;
+      padding: 4px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .gantt-bar:active {
+      transform: scale(0.97);
+    }
+    .gantt-bar.selected {
+      outline: 3px solid #F59E0B;
+      outline-offset: 1px;
+      z-index: 15;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.45);
+    }
+    .gantt-bar.vertical-text {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      padding: 3px 0;
+      font-size: 11px;
+      letter-spacing: -1px;
+    }
+    .gantt-bar.future {
+      opacity: 0.55;
+    }
+    /* 날짜 입력창 모바일 가독성 향상 */
+    input[type="date"] {
+      min-height: 48px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    /* 하단 탭바 안전 영역 */
+    .bottom-nav {
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 6px);
+    }
+    .main-pad {
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 96px);
+    }
+  </style>
 </head>
-<body>
-<div class="w">
-<h1>나의 인생지도</h1>
-<div class="tabs"><button class="chip" id="zo">－ 줄이기</button><button class="chip" id="zi">＋ 키우기</button></div>
-<div class="sc"><div class="g" id="g"></div></div>
-</div>
+<body class="antialiased selection:bg-amber-200 selection:text-stone-900">
 
-<script>
-const D={"류홍률":{"w":[["1살",22816,23011],["2살",23012,23376],["3살",23377,23742],["4살",23743,24107],["5살",24108,24472],["6살",24473,24837],["7살",24838,25203],["8살",25204,25262],["초1",25263,25627],["초2",25628,25992],["초3",25993,26358],["초4",26359,26723],["초5",26724,27088],["초6",27089,27453],["중1",27454,27819],["중2",27820,28184],["중3",28185,28549],["고1",28550,28914],["고2",28915,29280],["고3",29281,29645],["대1",29646,30010],["대2",30011,30375],["대3",30376,30741],["대4",30742,31106],["사회생활",31107,31242],["군인",31243,32065],["사회생활",32066,32202],["성포중학교",32203,32932],["한산중학교",32933,33297],["통영중학교(1차)",33298,35123],["산양중학교",35125,36585],["통영중학교(2차)",36586,37680],["마산중학교(1차)",37681,39506],["마산서중학교",39508,40602],["고성동중학교",40603,41698],["동해중학교",41699,43159],["합포중학교",43160,43708],["내동중학교",43709,44255],["안골포중학교",44256,44804],["마산중학교(2차)",44805,45169],["진해중학교",45170,45535],["퇴직 생활",45536,73050]],"r":[["가호리",22816,23875],["용주면 가호리",23876,28549],["진주 상봉서동",28550,29645],["진주",29646,31106],["용주면 가호리",31107,31242],["강원도 양양",31243,32065],["가호리",32066,32202],["거제",32203,32589],["봉평아파트",32590,33702],["동신아파트",33703,37494],["현대아파트",37495,40548],["무학자이",40549,42197],["한성가고파",42198,42858],["호수그린빌",42858,43607],["가포부영아파트",43608,73050]],"b":22816},"최옥임":{"w":[["1살",23876,24120],["2살",24121,24472],["3살",24473,24837],["4살",24838,25203],["5살",25204,25568],["6살",25569,25933],["7살",25934,26298],["8살",26299,26358],["초1",26359,26723],["초2",26724,27088],["초3",27089,27453],["초4",27454,27819],["초5",27820,28184],["초6",28185,28549],["중1",28550,28914],["중2",28915,29280],["중3",29281,29645],["고1",29646,30010],["고2",30011,30375],["고3",30376,30741],["대1",30742,31106],["대2",31107,31471],["석화유치원",31472,31836],["무궁화유치원",31837,32567],["동산유치원",32568,32932],["가사",32933,38776],["합포초등학교",38777,41698],["월영초등학교",41699,43889],["월포초등학교",43891,46387],["퇴직생활",46388,73050]],"r":[["진성면 온수리",23876,29645],["진주",29646,30741],["부산",30742,31836],["창원",31837,32567],["거제",32568,32589],["봉평아파트",32590,33702],["동신아파트",33703,37494],["현대아파트",37495,40548],["무학자이",40549,42197],["한성가고파",42198,42858],["호수그린빌",42858,43607],["가포부영아파트",43608,73050]],"b":23876}};
-const P=Object.keys(D);
-const E0=Date.UTC(1899,11,30),END=73050,Y0=22816;
-const dt=n=>new Date(E0+n*864e5);
-const ser=d=>Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-E0)/864e5);
-const iso=n=>dt(n).toISOString().slice(0,10);
-const fm=n=>n>=END?'현재':dt(n).getUTCFullYear()+'.'+String(dt(n).getUTCMonth()+1).padStart(2,'0');
-const C=Object.fromEntries(Object.entries({'어린 시절':'#f59e0b','초등학교':'#0ea5e9','중학교':'#3b82f6','고등학교':'#6366f1','대학교':'#a855f7','군복무':'#65a30d','사회생활':'#ec4899','유치원 근무':'#14b8a6','초등학교 근무':'#0d9488','중학교 근무':'#0f766e','가사':'#a8a29e','퇴직':'#e11d48','거주':'#64748b'}).map(([k,v])=>[k,[k,v]]));
-const SN={초:'초등학교',중:'중학교',고:'고등학교',대:'대학교'};
-function cat(l,k){if(k==='r')return'거주';if(/살$/.test(l))return'어린 시절';const m=l.match(/^(초|중|고|대)\d$/);if(m)return SN[m[1]];if(l.includes('군인'))return'군복무';if(l.includes('사회생활'))return'사회생활';if(l.includes('퇴직'))return'퇴직';if(l.includes('가사'))return'가사';if(l.includes('유치원'))return'유치원 근무';if(l.includes('초등학교'))return'초등학교 근무';return'중학교 근무'}
-const full=l=>{const m=l.match(/^(초|중|고|대)(\d)$/);return m?SN[m[1]]+' '+m[2]+'학년':l};
-function stg(p){const o=[];D[p].w.forEach(x=>{const n=cat(x[0],'w'),L=o[o.length-1];if(L&&L[0]===n&&x[1]<=L[2]+3)L[2]=x[2];else o.push([n,x[1],x[2]])});return o}
-const find=(L,n)=>L.find(x=>x[1]<=n&&n<=x[2]);
-function dur(s,e){const m=Math.round((e-s+1)/30.44),y=Math.floor(m/12),o=m%12;return(y?y+'년 ':'')+(o?o+'개월':'')||'1개월 미만'}
-function age(p,n){const b=dt(D[p].b),c=dt(n);let a=c.getUTCFullYear()-b.getUTCFullYear();if(c.getUTCMonth()*100+c.getUTCDate()<b.getUTCMonth()*100+b.getUTCDate())a--;return[a,c.getUTCFullYear()-b.getUTCFullYear()+1]}
-const today=ser(new Date());
-let cur=today,person=P[0],kind='w';
-const $=s=>document.querySelector(s);
+  <!-- 상단 헤더 -->
+  <header class="sticky top-0 z-30 bg-[#FAF7F2]/95 dark:bg-[#141210]/95 backdrop-blur-md border-b border-[#E2D9CC] dark:border-[#36302A]">
+    <div class="max-w-xl mx-auto px-4 pt-3 pb-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-amber-700 text-white text-base font-black shadow-sm">史</span>
+            <h1 class="text-[22px] sm:text-2xl font-black tracking-tight text-[#1F1B18] dark:text-[#F5F0E8]">나의 인생지도</h1>
+          </div>
+          <p class="text-[13px] text-[#6B6257] dark:text-[#A69C90] mt-0.5">류홍률 · 최옥임 두 사람의 걸어온 길</p>
+        </div>
 
-const PC={'류홍률':{s:'#1e40af',w:'#2563eb',r:'#0284c7'},'최옥임':{s:'#065f46',w:'#059669',r:'#0f766e'}};
-let YW=44;
-const mon=y=>{let s='';if(YW<60)return s;const st=YW>=160?1:3;for(let m=st;m<12;m+=st)s+=`<span class="mo" style="left:${pos(ser(new Date(y,m,1)))+78}px">${m+1}월</span>`;return s};const G0=Y0-30,pos=n=>(n-G0)/365.25*YW;
-function gantt(){
-  const last=2030,W=pos(ser(new Date(last,0,1)))+78;
-  let h=`<div style="width:${W}px"><div class="ax"><div class="gl" style="position:absolute;height:34px"></div>`;
-  for(let y=1962;y<=last;y++)h+=mon(y)+`<span style="left:${pos(ser(new Date(y,0,1)))+78}px${y%10===0?';font-weight:700;color:var(--fg)':''}">${y%(YW>=34?1:YW>=20?2:5)===0?y:''}</span>`;
-  h+='</div>';
-  P.forEach(p=>['w','r'].forEach(k=>{
-    h+=`<div class="gr"${k==='r'?' style="border-bottom:3px solid var(--line)"':''}><div class="gl" style="border-left:5px solid ${PC[p].w};color:${PC[p].w};font-weight:700">${p}<br>${k==='s'?'단계':k==='w'?'하는 일':'거주지'}</div>`;
-    (k==='s'?stg(p):D[p][k]).forEach(x=>{const l=pos(x[1])+78,w=Math.max(3,pos(Math.min(x[2],ser(new Date(last,0,1))))-pos(x[1])),big=k==='s',c=PC[p][k];
-      h+=`<div class="b${w<30?' v':''}${big?' s':''}${x[1]>today?' f':''}" data-s="${x[1]}" title="${p}: ${x[0]} (${fm(x[1])}~${fm(x[2])})" style="left:${l}px;width:${w}px;background:${c}">${w<12?'':w>=90?x[0]+'<br>'+fm(x[1])+'~'+fm(x[2]):x[0]}</div>`});
-    h+='</div>'}));
-  $('#g').innerHTML=h+`<div class="td" style="left:${pos(today)+78}px"></div></div>`;
-  const sc=$('.sc');sc.scrollLeft=pos(cur)-sc.clientWidth/2+78;
-}
-$('#zi').onclick=()=>{YW=Math.min(300,Math.round(YW*1.4));gantt()};
-$('#zo').onclick=()=>{YW=Math.max(14,Math.round(YW/1.4));gantt()};
-gantt();
-</script>
+        <!-- 화면 밝기(다크/라이트) 전환 버튼 -->
+        <button id="themeToggle" type="button" aria-label="화면 테마 전환"
+          class="min-h-[44px] px-3.5 rounded-xl border border-[#E2D9CC] dark:border-[#36302A] bg-white dark:bg-[#1F1C19] text-[#1F1B18] dark:text-[#F5F0E8] text-sm font-bold flex items-center gap-1.5 shadow-sm active:scale-95 transition">
+          <span id="themeIcon" class="text-base">🌙</span>
+          <span id="themeLabel">어둡게</span>
+        </button>
+      </div>
+
+      <!-- 상단 요약 배지 바 -->
+      <div id="summaryBadges" class="flex gap-2 overflow-x-auto no-scrollbar mt-2.5 pb-0.5">
+        <!-- JS로 동적 렌더링 -->
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 콘텐츠 컨테이너 -->
+  <main class="max-w-xl mx-auto px-4 pt-4 main-pad">
+
+    <!-- =========================================================
+         탭 1: 그때 그 시절 (날짜별 스냅샷 조회)
+         ========================================================= -->
+    <section id="view-snapshot" class="space-y-4">
+      <!-- 날짜 선택 컨트롤 카드 -->
+      <div class="bg-white dark:bg-[#1F1C19] border border-[#E2D9CC] dark:border-[#36302A] rounded-2xl p-4 shadow-sm">
+        <div class="flex items-center justify-between mb-2">
+          <label for="datePicker" class="text-[16px] font-bold text-[#1F1B18] dark:text-[#F5F0E8] flex items-center gap-1.5">
+            <span>📅</span> 궁금한 날짜를 선택하세요
+          </label>
+          <span id="selectedDateBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 dark:bg-amber-900/50 dark:text-amber-200">
+            오늘 기준
+          </span>
+        </div>
+
+        <!-- 연/월/일 드롭다운 + 달력 선택기 -->
+        <div class="grid grid-cols-3 gap-2 mb-2.5">
+          <select id="selYear" aria-label="연도 선택"
+            class="min-h-[46px] px-2.5 rounded-xl border border-[#E2D9CC] dark:border-[#36302A] bg-[#FAF7F2] dark:bg-[#141210] text-[16px] font-bold text-center focus:outline-none focus:ring-2 focus:ring-amber-600">
+          </select>
+          <select id="selMonth" aria-label="월 선택"
+            class="min-h-[46px] px-2.5 rounded-xl border border-[#E2D9CC] dark:border-[#36302A] bg-[#FAF7F2] dark:bg-[#141210] text-[16px] font-bold text-center focus:outline-none focus:ring-2 focus:ring-amber-600">
+          </select>
+          <select id="selDay" aria-label="일 선택"
+            class="min-h-[46px] px-2.5 rounded-xl border border-[#E2D9CC] dark:border-[#36302A] bg-[#FAF7F2] dark:bg-[#141210] text-[16px] font-bold text-center focus:outline-none focus:ring-2 focus:ring-amber-600">
+          </select>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <input type="date" id="datePicker" min="1962-06-18" max="2030-12-31"
+            class="flex-1 px-3 rounded-xl border border-[#E2D9CC] dark:border-[#36302A] bg-[#FAF7F2] dark:bg-[#141210] text-[#1F1B18] dark:text-[#F5F0E8] focus:outline-none focus:ring-2 focus:ring-amber-600" />
+          <button type="button" id="btnToday"
+            class="min-h-[48px] px-4 rounded-xl bg-[#C2410C] hover:bg-orange-700 text-white text-[15px] font-bold shadow-sm active:scale-95 transition whitespace-nowrap">
+            오늘로
+          </button>
+        </div>
+
+        <!-- 주요 생애 전환점 빠른 이동 칩 -->
+        <div class="mt-3 pt-3 border-t border-dashed border-[#E2D9CC] dark:border-[#36302A]">
+          <p class="text-[13px] font-bold text-[#6B6257] dark:text-[#A69C90] mb-2">✨ 주요 인생 전환점 바로가기</p>
+          <div id="milestoneChips" class="flex flex-wrap gap-2">
+            <!-- JS로 렌더링 -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 선택된 날짜 기준 두 사람 비교 카드 영역 -->
+      <div id="snapshotCards" class="space-y-4">
+        <!-- JS로 류홍률 / 최옥임 카드 렌더링 -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         탭 2: 한눈에 연표 (모바일 세로 타임라인 & 검색)
+         ========================================================= -->
+    <section id="view-timeline" class="hidden space-y-3.5">
+      <!-- 검색 및 필터 카드 -->
+      <div class="bg-white dark:bg-[#1F1C19] border border-[#E2D9CC] dark:border-[#36302A] rounded-2xl p-4 shadow-sm space-y-3">
+        <!-- 키워드 검색창 -->
+        <div class="relative">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-lg text-[#6B6257]">🔍</span>
+          <input type="search" id="searchInput" placeholder="학교, 직장, 아파트, 지역명 검색 (예: 통영, 마산)"
+            class="w-full min-h-[48px] pl-10 pr-10 rounded-xl border border-[#E2D9CC] dark:border-[#36302A] bg-[#FAF7F2] dark:bg-[#141210] text-[16px] text-[#1F1B18] dark:text-[#F5F0E8] placeholder:text-[#8A8178] focus:outline-none focus:ring-2 focus:ring-amber-600" />
+          <button type="button" id="clearSearchBtn" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-200 font-bold text-sm">✕</button>
+        </div>
+
+        <!-- 인물 필터 버튼 -->
+        <div>
+          <span class="block text-xs font-bold text-[#6B6257] dark:text-[#A69C90] mb-1.5">인물 선택</span>
+          <div class="grid grid-cols-3 gap-2" id="personFilterGroup">
+            <button type="button" data-person="ALL" class="filter-person min-h-[44px] rounded-xl text-[15px] font-bold border transition">전체 비교</button>
+            <button type="button" data-person="류홍률" class="filter-person min-h-[44px] rounded-xl text-[15px] font-bold border transition">류홍률</button>
+            <button type="button" data-person="최옥임" class="filter-person min-h-[44px] rounded-xl text-[15px] font-bold border transition">최옥임</button>
+          </div>
+        </div>
+
+        <!-- 구분 필터 버튼 -->
+        <div>
+          <span class="block text-xs font-bold text-[#6B6257] dark:text-[#A69C90] mb-1.5">항목 구분</span>
+          <div class="grid grid-cols-3 gap-2" id="kindFilterGroup">
+            <button type="button" data-kind="ALL" class="filter-kind min-h-[44px] rounded-xl text-[15px] font-bold border transition">전체 내역</button>
+            <button type="button" data-kind="w" class="filter-kind min-h-[44px] rounded-xl text-[15px] font-bold border transition">💼 하는 일</button>
+            <button type="button" data-kind="r" class="filter-kind min-h-[44px] rounded-xl text-[15px] font-bold border transition">🏠 거주지</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 검색 결과 개수 안내 -->
+      <div class="flex items-center justify-between px-1">
+        <span id="timelineCount" class="text-[14px] font-bold text-[#6B6257] dark:text-[#A69C90]">총 0건의 기록</span>
+        <button type="button" id="sortOrderBtn" class="min-h-[38px] px-3 rounded-lg bg-white dark:bg-[#1F1C19] border border-[#E2D9CC] dark:border-[#36302A] text-[13px] font-bold text-[#1F1B18] dark:text-[#F5F0E8]">
+          ⇅ 과거순 보기
+        </button>
+      </div>
+
+      <!-- 세로 타임라인 리스트 -->
+      <div id="timelineList" class="space-y-3">
+        <!-- JS로 동적 렌더링 -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         탭 3: 인생 지도 차트 (터치 인터랙티브 가로 간트 차트)
+         ========================================================= -->
+    <section id="view-gantt" class="hidden space-y-3.5">
+      <!-- 상단 선택 막대 상세 요약 카드 -->
+      <div id="ganttDetailCard" class="bg-white dark:bg-[#1F1C19] border-2 border-amber-500/70 dark:border-amber-500/50 rounded-2xl p-4 shadow-sm">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 dark:bg-amber-900/50 dark:text-amber-200 mb-1">
+              차트 막대를 터치해 보세요
+            </span>
+            <h3 id="gdTitle" class="text-[19px] font-black text-[#1F1B18] dark:text-[#F5F0E8]">항목을 선택하면 상세 정보가 표시됩니다</h3>
+            <p id="gdPeriod" class="text-[15px] text-[#6B6257] dark:text-[#A69C90] mt-0.5">아래 가로 막대를 손가락으로 누르거나 좌우로 밀어보세요.</p>
+          </div>
+        </div>
+        <div id="gdActionWrap" class="hidden mt-3 pt-3 border-t border-[#E2D9CC] dark:border-[#36302A] flex items-center justify-between gap-2">
+          <span id="gdAgeInfo" class="text-[14px] font-bold text-amber-800 dark:text-amber-300"></span>
+          <button type="button" id="gdJumpBtn"
+            class="min-h-[44px] px-4 rounded-xl bg-[#C2410C] text-white text-[14px] font-bold shadow-sm active:scale-95 transition whitespace-nowrap">
+            이 시점 자세히 보기 →
+          </button>
+        </div>
+      </div>
+
+      <!-- 차트 확대/축소 및 이동 컨트롤 -->
+      <div class="bg-white dark:bg-[#1F1C19] border border-[#E2D9CC] dark:border-[#36302A] rounded-2xl p-3 shadow-sm">
+        <div class="grid grid-cols-4 gap-1.5">
+          <button type="button" id="btnZoomOut" class="min-h-[44px] rounded-xl bg-[#FAF7F2] dark:bg-[#141210] border border-[#E2D9CC] dark:border-[#36302A] text-[14px] font-bold active:scale-95">
+            － 축소
+          </button>
+          <button type="button" id="btnZoomIn" class="min-h-[44px] rounded-xl bg-[#FAF7F2] dark:bg-[#141210] border border-[#E2D9CC] dark:border-[#36302A] text-[14px] font-bold active:scale-95">
+            ＋ 확대
+          </button>
+          <button type="button" id="btnZoomFit" class="min-h-[44px] rounded-xl bg-[#FAF7F2] dark:bg-[#141210] border border-[#E2D9CC] dark:border-[#36302A] text-[14px] font-bold active:scale-95">
+            전체 보기
+          </button>
+          <button type="button" id="btnScrollToday" class="min-h-[44px] rounded-xl bg-orange-100 dark:bg-orange-950/60 border border-orange-300 dark:border-orange-800 text-orange-900 dark:text-orange-200 text-[14px] font-bold active:scale-95">
+            오늘 위치
+          </button>
+        </div>
+
+        <!-- 범례 -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mt-2.5 pt-2 border-t border-[#E2D9CC] dark:border-[#36302A] text-[12px] font-bold">
+          <div class="flex items-center gap-3">
+            <span class="flex items-center gap-1 text-[#1D4ED8] dark:text-blue-400">
+              <span class="w-3 h-3 rounded-sm bg-[#1D4ED8] inline-block"></span> 류홍률(일)
+            </span>
+            <span class="flex items-center gap-1 text-[#0284C7] dark:text-sky-400">
+              <span class="w-3 h-3 rounded-sm bg-[#0284C7] inline-block"></span> 류홍률(집)
+            </span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="flex items-center gap-1 text-[#047857] dark:text-emerald-400">
+              <span class="w-3 h-3 rounded-sm bg-[#047857] inline-block"></span> 최옥임(일)
+            </span>
+            <span class="flex items-center gap-1 text-[#0F766E] dark:text-teal-400">
+              <span class="w-3 h-3 rounded-sm bg-[#0F766E] inline-block"></span> 최옥임(집)
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 가로 스크롤 간트 차트 컨테이너 -->
+      <div class="bg-white dark:bg-[#1F1C19] border border-[#E2D9CC] dark:border-[#36302A] rounded-2xl overflow-hidden shadow-sm">
+        <div id="ganttScroll" class="gantt-scroll">
+          <div id="ganttCanvas" class="relative"></div>
+        </div>
+      </div>
+      <p class="text-center text-[13px] text-[#6B6257] dark:text-[#A69C90]">
+        💡 좌우로 화면을 밀어서 연도별로 이동하고, 두 손가락으로 벌려 확대할 수 있습니다.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- 하단 고정 네비게이션 바 (시니어 친화 큰 버튼 3개) -->
+  <nav aria-label="주요 메뉴" class="fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#1F1C19]/95 backdrop-blur-md border-t border-[#E2D9CC] dark:border-[#36302A] bottom-nav shadow-[0_-4px_16px_rgba(0,0,0,0.06)]">
+    <div class="max-w-xl mx-auto grid grid-cols-3 gap-1.5 px-3 pt-2">
+      <button type="button" data-tab="snapshot" class="nav-tab min-h-[54px] rounded-xl flex flex-col items-center justify-center gap-0.5 transition">
+        <span class="text-xl leading-none">🕰️</span>
+        <span class="text-[14px] font-black">그때 그 시절</span>
+      </button>
+      <button type="button" data-tab="timeline" class="nav-tab min-h-[54px] rounded-xl flex flex-col items-center justify-center gap-0.5 transition">
+        <span class="text-xl leading-none">📜</span>
+        <span class="text-[14px] font-black">한눈에 연표</span>
+      </button>
+      <button type="button" data-tab="gantt" class="nav-tab min-h-[54px] rounded-xl flex flex-col items-center justify-center gap-0.5 transition">
+        <span class="text-xl leading-none">📊</span>
+        <span class="text-[14px] font-black">인생 지도 차트</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    /* ==========================================================================
+       1. 원본 데이터 보존 (단 하나의 숫자도 변형하지 않고 100% 보존)
+       ========================================================================== */
+    const D = {
+      "류홍률": {
+        "w": [
+          ["1살", 22816, 23011], ["2살", 23012, 23376], ["3살", 23377, 23742], ["4살", 23743, 24107],
+          ["5살", 24108, 24472], ["6살", 24473, 24837], ["7살", 24838, 25203], ["8살", 25204, 25262],
+          ["초1", 25263, 25627], ["초2", 25628, 25992], ["초3", 25993, 26358], ["초4", 26359, 26723],
+          ["초5", 26724, 27088], ["초6", 27089, 27453], ["중1", 27454, 27819], ["중2", 27820, 28184],
+          ["중3", 28185, 28549], ["고1", 28550, 28914], ["고2", 28915, 29280], ["고3", 29281, 29645],
+          ["대1", 29646, 30010], ["대2", 30011, 30375], ["대3", 30376, 30741], ["대4", 30742, 31106],
+          ["사회생활", 31107, 31242], ["군인", 31243, 32065], ["사회생활", 32066, 32202],
+          ["성포중학교", 32203, 32932], ["한산중학교", 32933, 33297], ["통영중학교(1차)", 33298, 35123],
+          ["산양중학교", 35125, 36585], ["통영중학교(2차)", 36586, 37680], ["마산중학교(1차)", 37681, 39506],
+          ["마산서중학교", 39508, 40602], ["고성동중학교", 40603, 41698], ["동해중학교", 41699, 43159],
+          ["합포중학교", 43160, 43708], ["내동중학교", 43709, 44255], ["안골포중학교", 44256, 44804],
+          ["마산중학교(2차)", 44805, 45169], ["진해중학교", 45170, 45535], ["퇴직 생활", 45536, 73050]
+        ],
+        "r": [
+          ["가호리", 22816, 23875], ["용주면 가호리", 23876, 28549], ["진주 상봉서동", 28550, 29645],
+          ["진주", 29646, 31106], ["용주면 가호리", 31107, 31242], ["강원도 양양", 31243, 32065],
+          ["가호리", 32066, 32202], ["거제", 32203, 32589], ["봉평아파트", 32590, 33702],
+          ["동신아파트", 33703, 37494], ["현대아파트", 37495, 40548], ["무학자이", 40549, 42197],
+          ["한성가고파", 42198, 42858], ["호수그린빌", 42858, 43607], ["가포부영아파트", 43608, 73050]
+        ],
+        "b": 22816
+      },
+      "최옥임": {
+        "w": [
+          ["1살", 23876, 24120], ["2살", 24121, 24472], ["3살", 24473, 24837], ["4살", 24838, 25203],
+          ["5살", 25204, 25568], ["6살", 25569, 25933], ["7살", 25934, 26298], ["8살", 26299, 26358],
+          ["초1", 26359, 26723], ["초2", 26724, 27088], ["초3", 27089, 27453], ["초4", 27454, 27819],
+          ["초5", 27820, 28184], ["초6", 28185, 28549], ["중1", 28550, 28914], ["중2", 28915, 29280],
+          ["중3", 29281, 29645], ["고1", 29646, 30010], ["고2", 30011, 30375], ["고3", 30376, 30741],
+          ["대1", 30742, 31106], ["대2", 31107, 31471], ["석화유치원", 31472, 31836],
+          ["무궁화유치원", 31837, 32567], ["동산유치원", 32568, 32932], ["가사", 32933, 38776],
+          ["합포초등학교", 38777, 41698], ["월영초등학교", 41699, 43889], ["월포초등학교", 43891, 46387],
+          ["퇴직생활", 46388, 73050]
+        ],
+        "r": [
+          ["진성면 온수리", 23876, 29645], ["진주", 29646, 30741], ["부산", 30742, 31836],
+          ["창원", 31837, 32567], ["거제", 32568, 32589], ["봉평아파트", 32590, 33702],
+          ["동신아파트", 33703, 37494], ["현대아파트", 37495, 40548], ["무학자이", 40549, 42197],
+          ["한성가고파", 42198, 42858], ["호수그린빌", 42858, 43607], ["가포부영아파트", 43608, 73050]
+        ],
+        "b": 23876
+      }
+    };
+
+    /* ==========================================================================
+       2. Excel 직렬 날짜 변환 및 유틸리티 함수 (원본 로직 100% 보존)
+       ========================================================================== */
+    const P = Object.keys(D);
+    const E0 = Date.UTC(1899, 11, 30);
+    const END = 73050;
+    const Y0 = 22816;
+
+    const dt = (n) => new Date(E0 + n * 864e5);
+    const ser = (d) => Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - E0) / 864e5);
+    const serUTC = (y, m, d) => Math.round((Date.UTC(y, m, d) - E0) / 864e5);
+    const iso = (n) => dt(n).toISOString().slice(0, 10);
+    const fm = (n) => n >= END ? '현재' : dt(n).getUTCFullYear() + '.' + String(dt(n).getUTCMonth() + 1).padStart(2, '0');
+    const fd = (n) => n >= END ? '현재' : dt(n).getUTCFullYear() + '.' + String(dt(n).getUTCMonth() + 1).padStart(2, '0') + '.' + String(dt(n).getUTCDate()).padStart(2, '0');
+
+    const SN = { '초': '초등학교', '중': '중학교', '고': '고등학교', '대': '대학교' };
+
+    function cat(l, k) {
+      if (k === 'r') return '거주지';
+      if (/살$/.test(l)) return '어린 시절';
+      const m = l.match(/^(초|중|고|대)\d$/);
+      if (m) return SN[m[1]];
+      if (l.includes('군인')) return '군복무';
+      if (l.includes('사회생활')) return '사회생활';
+      if (l.includes('퇴직')) return '퇴직';
+      if (l.includes('가사')) return '가사';
+      if (l.includes('유치원')) return '유치원 근무';
+      if (l.includes('초등학교')) return '초등학교 근무';
+      return '중학교 근무';
+    }
+
+    const fullLabel = (l) => {
+      const m = l.match(/^(초|중|고|대)(\d)$/);
+      return m ? SN[m[1]] + ' ' + m[2] + '학년' : l;
+    };
+
+    const findInterval = (L, n) => L.find(x => x[1] <= n && n <= x[2]);
+
+    function dur(s, e, refEnd = END) {
+      const actualEnd = e >= END ? Math.max(s, refEnd) : e;
+      const m = Math.round((actualEnd - s + 1) / 30.4375);
+      const y = Math.floor(m / 12);
+      const o = m % 12;
+      const str = (y ? y + '년 ' : '') + (o ? o + '개월' : '') || '1개월 미만';
+      return e >= END ? `${str}째 진행 중` : str;
+    }
+
+    function age(p, n) {
+      const b = dt(D[p].b);
+      const c = dt(n);
+      let manAge = c.getUTCFullYear() - b.getUTCFullYear();
+      if (c.getUTCMonth() * 100 + c.getUTCDate() < b.getUTCMonth() * 100 + b.getUTCDate()) {
+        manAge--;
+      }
+      const koreanAge = c.getUTCFullYear() - b.getUTCFullYear() + 1;
+      return [manAge, koreanAge];
+    }
+
+    /* ==========================================================================
+       3. 상태 관리 (State)
+       ========================================================================== */
+    const todaySer = ser(new Date());
+    const state = {
+      activeTab: 'snapshot', // 'snapshot' | 'timeline' | 'gantt'
+      selectedSer: todaySer,
+      personFilter: 'ALL',   // 'ALL' | '류홍률' | '최옥임'
+      kindFilter: 'ALL',     // 'ALL' | 'w' | 'r'
+      searchQuery: '',
+      sortAsc: true,
+      ganttYW: 46,           // 연도당 픽셀 폭
+      selectedBar: null,     // { person, kind, label, start, end }
+    };
+
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => document.querySelectorAll(s);
+
+    /* ==========================================================================
+       4. 테마 (다크/라이트 모드) 초기화 및 전환
+       ========================================================================== */
+    function initTheme() {
+      const saved = localStorage.getItem('lifeMapTheme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = saved ? saved === 'dark' : prefersDark;
+      applyTheme(isDark);
+
+      $('#themeToggle').addEventListener('click', () => {
+        const nextDark = !document.documentElement.classList.contains('dark');
+        applyTheme(nextDark);
+        localStorage.setItem('lifeMapTheme', nextDark ? 'dark' : 'light');
+      });
+    }
+
+    function applyTheme(isDark) {
+      document.documentElement.classList.toggle('dark', isDark);
+      $('#themeIcon').textContent = isDark ? '☀️' : '🌙';
+      $('#themeLabel').textContent = isDark ? '밝게' : '어둡게';
+    }
+
+    /* ==========================================================================
+       5. 상단 요약 배지 렌더링
+       ========================================================================== */
+    function renderSummaryBadges() {
+      const badges = P.map(p => {
+        const birthStr = fd(D[p].b);
+        const workPlaces = D[p].w.filter(x => !/살$/.test(x[0]) && !/^(초|중|고|대)\d$/.test(x[0]) && !x[0].includes('퇴직')).length;
+        const homes = D[p].r.length;
+        const isRyu = p === '류홍률';
+        const pillStyle = isRyu
+          ? 'bg-blue-50 text-blue-900 border-blue-200 dark:bg-blue-950/60 dark:text-blue-200 dark:border-blue-800'
+          : 'bg-emerald-50 text-emerald-900 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-800';
+        const dotColor = isRyu ? 'bg-[#1D4ED8]' : 'bg-[#047857]';
+
+        return `
+          <div class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[12px] font-bold ${pillStyle}">
+            <span class="w-2.5 h-2.5 rounded-full ${dotColor}"></span>
+            <span>${p}</span>
+            <span class="opacity-75 font-medium">(${birthStr.slice(0, 4)}년생 · 경력 ${workPlaces}곳 · 이사 ${homes}곳)</span>
+          </div>
+        `;
+      }).join('');
+      $('#summaryBadges').innerHTML = badges;
+    }
+
+    /* ==========================================================================
+       6. 탭 전환 로직
+       ========================================================================== */
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ['snapshot', 'timeline', 'gantt'].forEach(t => {
+        const sec = $(`#view-${t}`);
+        if (t === tabName) {
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+
+      $$('.nav-tab').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        if (active) {
+          btn.className = 'nav-tab min-h-[54px] rounded-xl flex flex-col items-center justify-center gap-0.5 transition bg-[#C2410C] text-white shadow-sm';
+        } else {
+          btn.className = 'nav-tab min-h-[54px] rounded-xl flex flex-col items-center justify-center gap-0.5 transition text-[#6B6257] dark:text-[#A69C90] hover:bg-[#FAF7F2] dark:hover:bg-[#141210]';
+        }
+      });
+
+      if (tabName === 'gantt') {
+        renderGantt(true);
+      } else if (tabName === 'timeline') {
+        renderTimeline();
+      } else if (tabName === 'snapshot') {
+        renderSnapshot();
+      }
+    }
+
+    /* ==========================================================================
+       7. 탭 1: '그때 그 시절' (날짜 선택기 & 스냅샷 비교 카드)
+       ========================================================================== */
+    const MILESTONES = [
+      { label: '👶 류홍률 출생', ser: 22816 },
+      { label: '👶 최옥임 출생', ser: 23876 },
+      { label: '💍 결혼·거제 시작 (1989.03)', ser: 32590 },
+      { label: '🌊 통영 봉평·동신 시절 (1995)', ser: 34800 },
+      { label: '🎊 2000년 새천년', ser: 36526 },
+      { label: '🏙️ 마산 현대아파트 이사 (2002.09)', ser: 37495 },
+      { label: '🏫 최옥임 합포초 발령 (2006.03)', ser: 38777 },
+      { label: '🏠 가포부영아파트 입주 (2019.05)', ser: 43608 },
+      { label: '🎉 류홍률 퇴직 (2024.09)', ser: 45536 },
+      { label: '🌟 2026년 현재 (오늘)', ser: todaySer }
+    ];
+
+    function initSnapshotControls() {
+      // 연도/월/일 드롭다운 채우기
+      const selYear = $('#selYear');
+      const selMonth = $('#selMonth');
+      const selDay = $('#selDay');
+
+      let yHtml = '';
+      for (let y = 1962; y <= 2030; y++) {
+        yHtml += `<option value="${y}">${y}년</option>`;
+      }
+      selYear.innerHTML = yHtml;
+
+      let mHtml = '';
+      for (let m = 1; m <= 12; m++) {
+        mHtml += `<option value="${m}">${m}월</option>`;
+      }
+      selMonth.innerHTML = mHtml;
+
+      const updateDayOptions = (y, m, selectedD) => {
+        const maxD = new Date(Date.UTC(y, m, 0)).getUTCDate();
+        let dHtml = '';
+        for (let d = 1; d <= maxD; d++) {
+          dHtml += `<option value="${d}">${d}일</option>`;
+        }
+        selDay.innerHTML = dHtml;
+        selDay.value = Math.min(selectedD, maxD);
+      };
+
+      const onDropdownChange = () => {
+        const y = parseInt(selYear.value, 10);
+        const m = parseInt(selMonth.value, 10);
+        const prevD = parseInt(selDay.value, 10) || 1;
+        updateDayOptions(y, m, prevD);
+        const d = parseInt(selDay.value, 10);
+        setSnapshotDate(serUTC(y, m - 1, d));
+      };
+
+      selYear.addEventListener('change', onDropdownChange);
+      selMonth.addEventListener('change', onDropdownChange);
+      selDay.addEventListener('change', () => {
+        const y = parseInt(selYear.value, 10);
+        const m = parseInt(selMonth.value, 10);
+        const d = parseInt(selDay.value, 10);
+        setSnapshotDate(serUTC(y, m - 1, d));
+      });
+
+      $('#datePicker').addEventListener('change', (e) => {
+        if (!e.target.value) return;
+        const [y, m, d] = e.target.value.split('-').map(Number);
+        setSnapshotDate(serUTC(y, m - 1, d));
+      });
+
+      $('#btnToday').addEventListener('click', () => {
+        setSnapshotDate(todaySer);
+      });
+
+      // 주요 전환점 칩 렌더링
+      $('#milestoneChips').innerHTML = MILESTONES.map(ms => `
+        <button type="button" data-ser="${ms.ser}"
+          class="milestone-chip min-h-[40px] px-3 py-1.5 rounded-xl border border-[#E2D9CC] dark:border-[#36302A] bg-[#FAF7F2] dark:bg-[#141210] hover:border-amber-600 text-[13px] font-bold text-[#1F1B18] dark:text-[#F5F0E8] active:scale-95 transition">
+          ${ms.label}
+        </button>
+      `).join('');
+
+      $$('.milestone-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setSnapshotDate(Number(btn.dataset.ser));
+        });
+      });
+
+      syncDateInputs(state.selectedSer);
+    }
+
+    function syncDateInputs(s) {
+      const clamped = Math.max(22816, Math.min(73050, s));
+      const dObj = dt(clamped);
+      const y = dObj.getUTCFullYear();
+      const m = dObj.getUTCMonth() + 1;
+      const d = dObj.getUTCDate();
+
+      $('#selYear').value = y;
+      $('#selMonth').value = m;
+
+      const maxD = new Date(Date.UTC(y, m, 0)).getUTCDate();
+      let dHtml = '';
+      for (let i = 1; i <= maxD; i++) {
+        dHtml += `<option value="${i}">${i}일</option>`;
+      }
+      $('#selDay').innerHTML = dHtml;
+      $('#selDay').value = d;
+      $('#datePicker').value = iso(clamped);
+
+      const badge = $('#selectedDateBadge');
+      if (clamped === todaySer) {
+        badge.textContent = '오늘 기준';
+      } else if (clamped > todaySer) {
+        badge.textContent = '미래 시점';
+      } else {
+        const diffYears = Math.floor((todaySer - clamped) / 365.25);
+        badge.textContent = diffYears > 0 ? `약 ${diffYears}년 전` : '과거 시점';
+      }
+    }
+
+    function setSnapshotDate(s) {
+      state.selectedSer = s;
+      syncDateInputs(s);
+      renderSnapshot();
+    }
+
+    function renderSnapshot() {
+      const s = state.selectedSer;
+      const container = $('#snapshotCards');
+
+      container.innerHTML = P.map(p => {
+        const isRyu = p === '류홍률';
+        const born = s >= D[p].b;
+        const [manAge, korAge] = age(p, s);
+        const wItem = findInterval(D[p].w, s);
+        const rItem = findInterval(D[p].r, s);
+
+        const headerBg = isRyu
+          ? 'bg-[#1D4ED8] text-white'
+          : 'bg-[#047857] text-white';
+        const cardBorder = isRyu
+          ? 'border-blue-200 dark:border-blue-900'
+          : 'border-emerald-200 dark:border-emerald-900';
+        const subBoxBg = isRyu
+          ? 'bg-blue-50/70 dark:bg-blue-950/30 border-blue-100 dark:border-blue-900/60'
+          : 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-100 dark:border-emerald-900/60';
+        const badgeColor = isRyu
+          ? 'bg-blue-100 text-blue-900 dark:bg-blue-900 dark:text-blue-100'
+          : 'bg-emerald-100 text-emerald-900 dark:bg-emerald-900 dark:text-emerald-100';
+
+        if (!born) {
+          const daysBefore = D[p].b - s;
+          return `
+            <article class="bg-white dark:bg-[#1F1C19] border-2 ${cardBorder} rounded-2xl overflow-hidden shadow-sm">
+              <div class="${headerBg} px-4 py-3 flex items-center justify-between">
+                <h2 class="text-[20px] font-black">${p}</h2>
+                <span class="text-sm font-bold bg-white/20 px-3 py-1 rounded-full">출생 전 (${fd(D[p].b)} 출생)</span>
+              </div>
+              <div class="p-5 text-center text-[#6B6257] dark:text-[#A69C90] text-[16px]">
+                태어나기 약 <strong>${Math.ceil(daysBefore / 365.25)}년(${daysBefore.toLocaleString()}일)</strong> 전입니다.
+              </div>
+            </article>
+          `;
+        }
+
+        const wTitle = wItem ? fullLabel(wItem[0]) : '기록 없음';
+        const wCat = wItem ? cat(wItem[0], 'w') : '';
+        const wPeriod = wItem ? `${fd(wItem[1])} ~ ${fd(wItem[2])}` : '-';
+        const wDur = wItem ? dur(wItem[1], wItem[2], todaySer) : '';
+
+        const rTitle = rItem ? rItem[0] : '기록 없음';
+        const rPeriod = rItem ? `${fd(rItem[1])} ~ ${fd(rItem[2])}` : '-';
+        const rDur = rItem ? dur(rItem[1], rItem[2], todaySer) : '';
+
+        return `
+          <article class="bg-white dark:bg-[#1F1C19] border-2 ${cardBorder} rounded-2xl overflow-hidden shadow-sm">
+            <!-- 인물 상단 헤더 -->
+            <div class="${headerBg} px-4 py-3.5 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <h2 class="text-[21px] font-black tracking-tight">${p}</h2>
+                <span class="text-xs font-bold bg-white/20 px-2.5 py-0.5 rounded-full">${fd(D[p].b)}생</span>
+              </div>
+              <div class="text-right">
+                <span class="inline-block bg-white text-[#1F1B18] font-black text-[16px] px-3 py-1 rounded-xl shadow-sm">
+                  만 ${manAge}세 <span class="text-[13px] font-bold text-[#6B6257]">(한국 ${korAge}세)</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- 본문: 하는 일 & 거주지 2단 블록 -->
+            <div class="p-4 space-y-3">
+              <!-- 하는 일 블록 -->
+              <div class="p-3.5 rounded-xl border ${subBoxBg}">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-[13px] font-bold text-[#6B6257] dark:text-[#A69C90] flex items-center gap-1">
+                    💼 당시 하는 일 · 소속
+                  </span>
+                  ${wCat ? `<span class="text-xs font-bold px-2 py-0.5 rounded-md ${badgeColor}">${wCat}</span>` : ''}
+                </div>
+                <div class="text-[20px] font-black text-[#1F1B18] dark:text-[#F5F0E8] leading-snug">
+                  ${wTitle}
+                </div>
+                <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] text-[#6B6257] dark:text-[#A69C90]">
+                  <span>🗓️ ${wPeriod}</span>
+                  ${wDur ? `<span class="font-bold text-[#1F1B18] dark:text-[#F5F0E8]">· ${wDur}</span>` : ''}
+                </div>
+              </div>
+
+              <!-- 거주지 블록 -->
+              <div class="p-3.5 rounded-xl border ${subBoxBg}">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-[13px] font-bold text-[#6B6257] dark:text-[#A69C90] flex items-center gap-1">
+                    🏠 당시 거주지
+                  </span>
+                  <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-stone-200/80 text-stone-800 dark:bg-stone-800 dark:text-stone-200">거주</span>
+                </div>
+                <div class="text-[20px] font-black text-[#1F1B18] dark:text-[#F5F0E8] leading-snug">
+                  ${rTitle}
+                </div>
+                <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] text-[#6B6257] dark:text-[#A69C90]">
+                  <span>🗓️ ${rPeriod}</span>
+                  ${rDur ? `<span class="font-bold text-[#1F1B18] dark:text-[#F5F0E8]">· ${rDur}</span>` : ''}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* ==========================================================================
+       8. 탭 2: '한눈에 연표' (세로 타임라인 & 검색)
+       ========================================================================== */
+    function initTimelineControls() {
+      const searchInput = $('#searchInput');
+      const clearBtn = $('#clearSearchBtn');
+
+      searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value.trim();
+        clearBtn.classList.toggle('hidden', state.searchQuery.length === 0);
+        renderTimeline();
+      });
+
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        state.searchQuery = '';
+        clearBtn.classList.add('hidden');
+        renderTimeline();
+      });
+
+      $$('.filter-person').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.personFilter = btn.dataset.person;
+          updateFilterButtonStyles();
+          renderTimeline();
+        });
+      });
+
+      $$('.filter-kind').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.kindFilter = btn.dataset.kind;
+          updateFilterButtonStyles();
+          renderTimeline();
+        });
+      });
+
+      $('#sortOrderBtn').addEventListener('click', () => {
+        state.sortAsc = !state.sortAsc;
+        $('#sortOrderBtn').textContent = state.sortAsc ? '⇅ 과거순 보기' : '⇅ 최신순 보기';
+        renderTimeline();
+      });
+
+      updateFilterButtonStyles();
+    }
+
+    function updateFilterButtonStyles() {
+      $$('.filter-person').forEach(btn => {
+        const active = btn.dataset.person === state.personFilter;
+        const p = btn.dataset.person;
+        if (active) {
+          if (p === '류홍률') {
+            btn.className = 'filter-person min-h-[44px] rounded-xl text-[15px] font-bold border border-[#1D4ED8] bg-[#1D4ED8] text-white shadow-sm';
+          } else if (p === '최옥임') {
+            btn.className = 'filter-person min-h-[44px] rounded-xl text-[15px] font-bold border border-[#047857] bg-[#047857] text-white shadow-sm';
+          } else {
+            btn.className = 'filter-person min-h-[44px] rounded-xl text-[15px] font-bold border border-[#C2410C] bg-[#C2410C] text-white shadow-sm';
+          }
+        } else {
+          btn.className = 'filter-person min-h-[44px] rounded-xl text-[15px] font-bold border border-[#E2D9CC] dark:border-[#36302A] bg-[#FAF7F2] dark:bg-[#141210] text-[#1F1B18] dark:text-[#F5F0E8]';
+        }
+      });
+
+      $$('.filter-kind').forEach(btn => {
+        const active = btn.dataset.kind === state.kindFilter;
+        if (active) {
+          btn.className = 'filter-kind min-h-[44px] rounded-xl text-[15px] font-bold border border-[#1F1B18] dark:border-[#F5F0E8] bg-[#1F1B18] dark:bg-[#F5F0E8] text-white dark:text-[#1F1B18] shadow-sm';
+        } else {
+          btn.className = 'filter-kind min-h-[44px] rounded-xl text-[15px] font-bold border border-[#E2D9CC] dark:border-[#36302A] bg-[#FAF7F2] dark:bg-[#141210] text-[#1F1B18] dark:text-[#F5F0E8]';
+        }
+      });
+    }
+
+    function renderTimeline() {
+      const items = [];
+      const targetPersons = state.personFilter === 'ALL' ? P : [state.personFilter];
+      const targetKinds = state.kindFilter === 'ALL' ? ['w', 'r'] : [state.kindFilter];
+      const q = state.searchQuery.toLowerCase();
+
+      targetPersons.forEach(p => {
+        targetKinds.forEach(k => {
+          D[p][k].forEach(x => {
+            const labelFull = k === 'w' ? fullLabel(x[0]) : x[0];
+            const category = cat(x[0], k);
+            const startYear = String(dt(x[1]).getUTCFullYear());
+            const endYear = x[2] >= END ? '현재' : String(dt(x[2]).getUTCFullYear());
+
+            if (q) {
+              const hay = `${p} ${labelFull} ${x[0]} ${category} ${startYear} ${endYear}`.toLowerCase();
+              if (!hay.includes(q)) return;
+            }
+
+            items.push({
+              person: p,
+              kind: k,
+              raw: x[0],
+              title: labelFull,
+              category,
+              start: x[1],
+              end: x[2]
+            });
+          });
+        });
+      });
+
+      items.sort((a, b) => {
+        const diff = state.sortAsc ? (a.start - b.start) : (b.start - a.start);
+        if (diff !== 0) return diff;
+        if (a.person !== b.person) return a.person === '류홍률' ? -1 : 1;
+        return a.kind === 'w' ? -1 : 1;
+      });
+
+      $('#timelineCount').textContent = `총 ${items.length}건의 기록`;
+
+      if (items.length === 0) {
+        $('#timelineList').innerHTML = `
+          <div class="bg-white dark:bg-[#1F1C19] border border-[#E2D9CC] dark:border-[#36302A] rounded-2xl p-8 text-center">
+            <div class="text-3xl mb-2">📭</div>
+            <p class="text-[17px] font-bold text-[#1F1B18] dark:text-[#F5F0E8]">일치하는 기록이 없습니다</p>
+            <p class="text-[14px] text-[#6B6257] dark:text-[#A69C90] mt-1">검색어를 지우거나 필터를 '전체'로 선택해 보세요.</p>
+          </div>
+        `;
+        return;
+      }
+
+      let prevYear = null;
+      $('#timelineList').innerHTML = items.map(it => {
+        const isRyu = it.person === '류홍률';
+        const isNow = it.start <= todaySer && todaySer <= it.end;
+        const startYear = dt(it.start).getUTCFullYear();
+        const showYearDivider = prevYear !== startYear;
+        prevYear = startYear;
+
+        const [ageStart] = age(it.person, it.start);
+        const endRef = it.end >= END ? todaySer : it.end;
+        const [ageEnd] = age(it.person, endRef);
+        const ageText = ageStart === ageEnd ? `만 ${ageStart}세` : `만 ${ageStart}세 ~ ${ageEnd}세`;
+
+        const personBadge = isRyu
+          ? 'bg-[#1D4ED8] text-white'
+          : 'bg-[#047857] text-white';
+        const leftStripe = isRyu
+          ? 'border-l-[6px] border-l-[#1D4ED8]'
+          : 'border-l-[6px] border-l-[#047857]';
+        const nowHighlight = isNow
+          ? 'ring-2 ring-amber-500/80 bg-amber-50/40 dark:bg-amber-950/20'
+          : 'bg-white dark:bg-[#1F1C19]';
+
+        const yearHeader = showYearDivider ? `
+          <div class="flex items-center gap-2 pt-2 pb-0.5">
+            <span class="px-3 py-1 rounded-full bg-[#E2D9CC]/70 dark:bg-[#36302A] text-[14px] font-black text-[#1F1B18] dark:text-[#F5F0E8]">
+              ${startYear}년
+            </span>
+            <div class="flex-1 h-px bg-[#E2D9CC] dark:bg-[#36302A]"></div>
+          </div>
+        ` : '';
+
+        return `
+          ${yearHeader}
+          <article class="${nowHighlight} ${leftStripe} border border-[#E2D9CC] dark:border-[#36302A] rounded-2xl p-4 shadow-sm transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-lg text-[13px] font-black ${personBadge}">${it.person}</span>
+                <span class="px-2.5 py-0.5 rounded-lg text-[12px] font-bold bg-stone-100 dark:bg-stone-800 text-[#6B6257] dark:text-[#D6CEC2]">
+                  ${it.kind === 'w' ? '💼 ' + it.category : '🏠 거주지'}
+                </span>
+                ${isNow ? `<span class="px-2 py-0.5 rounded-lg text-[12px] font-black bg-[#C2410C] text-white">현재</span>` : ''}
+              </div>
+              <span class="text-[13px] font-bold text-amber-800 dark:text-amber-300">${ageText}</span>
+            </div>
+
+            <div class="flex items-end justify-between gap-2 mt-1">
+              <div>
+                <h3 class="text-[19px] font-black text-[#1F1B18] dark:text-[#F5F0E8] leading-snug">${it.title}</h3>
+                <p class="text-[14px] text-[#6B6257] dark:text-[#A69C90] mt-1">
+                  ${fd(it.start)} ~ ${fd(it.end)} <strong class="text-[#1F1B18] dark:text-[#F5F0E8]">(${dur(it.start, it.end, todaySer)})</strong>
+                </p>
+              </div>
+              <button type="button" data-jump-ser="${it.start}"
+                class="jump-snapshot-btn shrink-0 min-h-[40px] px-3 rounded-xl border border-[#E2D9CC] dark:border-[#36302A] bg-[#FAF7F2] dark:bg-[#141210] text-[13px] font-bold text-[#1F1B18] dark:text-[#F5F0E8] active:scale-95">
+                그때 보기
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      $$('.jump-snapshot-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetSer = Number(btn.dataset.jumpSer);
+          setSnapshotDate(targetSer);
+          switchTab('snapshot');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    /* ==========================================================================
+       9. 탭 3: '인생 지도 차트' (터치 인터랙티브 간트 차트)
+       ========================================================================== */
+    const GANTT_COLORS = {
+      '류홍률': { w: '#1D4ED8', r: '#0284C7' },
+      '최옥임': { w: '#047857', r: '#0F766E' }
+    };
+    const G0 = Y0 - 30;
+    const LABEL_W = 84;
+
+    function posX(n) {
+      return (n - G0) / 365.25 * state.ganttYW;
+    }
+
+    function initGanttControls() {
+      $('#btnZoomIn').addEventListener('click', () => {
+        zoomGantt(1.4);
+      });
+      $('#btnZoomOut').addEventListener('click', () => {
+        zoomGantt(1 / 1.4);
+      });
+      $('#btnZoomFit').addEventListener('click', () => {
+        const sc = $('#ganttScroll');
+        const availW = Math.max(240, sc.clientWidth - LABEL_W - 16);
+        const totalYears = 2030 - 1962;
+        state.ganttYW = Math.max(10, Math.round(availW / totalYears));
+        renderGantt(false);
+        sc.scrollLeft = 0;
+      });
+      $('#btnScrollToday').addEventListener('click', () => {
+        scrollGanttToSer(todaySer);
+      });
+
+      $('#gdJumpBtn').addEventListener('click', () => {
+        if (!state.selectedBar) return;
+        setSnapshotDate(state.selectedBar.start);
+        switchTab('snapshot');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // 두 손가락 핀치 줌 지원
+      const sc = $('#ganttScroll');
+      let initialPinchDist = 0;
+      let initialYW = state.ganttYW;
+
+      sc.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 2) {
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          initialPinchDist = Math.hypot(dx, dy);
+          initialYW = state.ganttYW;
+        }
+      }, { passive: true });
+
+      sc.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 2 && initialPinchDist > 0) {
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          const currentDist = Math.hypot(dx, dy);
+          const scale = currentDist / initialPinchDist;
+          const nextYW = Math.max(10, Math.min(900, Math.round(initialYW * scale)));
+          if (Math.abs(nextYW - state.ganttYW) >= 2) {
+            state.ganttYW = nextYW;
+            renderGantt(false);
+          }
+        }
+      }, { passive: true });
+
+      sc.addEventListener('touchend', () => {
+        initialPinchDist = 0;
+      }, { passive: true });
+    }
+
+    function zoomGantt(factor) {
+      const sc = $('#ganttScroll');
+      const centerPx = sc.scrollLeft + sc.clientWidth / 2 - LABEL_W;
+      const centerSer = G0 + (centerPx / state.ganttYW) * 365.25;
+
+      state.ganttYW = Math.max(10, Math.min(900, Math.round(state.ganttYW * factor)));
+      renderGantt(false);
+      scrollGanttToSer(centerSer);
+    }
+
+    function scrollGanttToSer(s) {
+      const sc = $('#ganttScroll');
+      sc.scrollTo({
+        left: Math.max(0, posX(s) - sc.clientWidth / 2 + LABEL_W),
+        behavior: 'smooth'
+      });
+    }
+
+    function renderGantt(centerToday = false) {
+      const lastYear = 2030;
+      const endSer = serUTC(lastYear, 0, 1);
+      const totalW = Math.ceil(posX(endSer) + LABEL_W + 20);
+      const YW = state.ganttYW;
+
+      // 상단 연도/월 눈금 축
+      let axisHtml = `<div class="relative h-[44px] border-b border-[#E2D9CC] dark:border-[#36302A] bg-[#FAF7F2] dark:bg-[#141210] text-[12px] text-[#6B6257] dark:text-[#A69C90]">
+        <div class="sticky left-0 z-20 w-[84px] h-full bg-[#FAF7F2] dark:bg-[#141210] border-r border-[#E2D9CC] dark:border-[#36302A] flex items-center justify-center font-bold text-[12px]">
+          연도 · 구분
+        </div>`;
+
+      for (let y = 1962; y <= lastYear; y++) {
+        const left = posX(serUTC(y, 0, 1)) + LABEL_W;
+        const showYear = y % (YW >= 36 ? 1 : YW >= 18 ? 2 : 5) === 0;
+        const isDecade = y % 10 === 0;
+        axisHtml += `<span class="absolute top-1.5 border-l border-[#E2D9CC] dark:border-[#36302A] pl-1 whitespace-nowrap ${isDecade ? 'font-black text-[#1F1B18] dark:text-[#F5F0E8]' : ''}" style="left:${left}px">${showYear ? y + '년' : ''}</span>`;
+
+        if (YW >= 65) {
+          const step = YW >= 160 ? 1 : 3;
+          for (let m = step; m < 12; m += step) {
+            const mLeft = posX(serUTC(y, m, 1)) + LABEL_W;
+            axisHtml += `<span class="absolute top-[24px] text-[10px] opacity-80 pl-0.5" style="left:${mLeft}px">${m + 1}월</span>`;
+          }
+        }
+      }
+      axisHtml += `</div>`;
+
+      // 인물별 '하는 일(w)', '거주지(r)' 행
+      let rowsHtml = '';
+      P.forEach((p, pIdx) => {
+        ['w', 'r'].forEach((k, kIdx) => {
+          const isLastOfPerson = kIdx === 1 && pIdx === 0;
+          const borderBottom = isLastOfPerson
+            ? 'border-b-[3px] border-[#C7B9A5] dark:border-[#4A4238]'
+            : 'border-b border-[#E2D9CC] dark:border-[#36302A]';
+          const color = GANTT_COLORS[p][k];
+
+          rowsHtml += `<div class="relative h-[60px] ${borderBottom}">
+            <div class="sticky left-0 z-20 w-[84px] h-full bg-white dark:bg-[#1F1C19] border-r border-[#E2D9CC] dark:border-[#36302A] px-2 flex flex-col justify-center leading-tight" style="border-left: 5px solid ${color}">
+              <span class="text-[13px] font-black" style="color:${color}">${p}</span>
+              <span class="text-[12px] font-bold text-[#6B6257] dark:text-[#A69C90] mt-0.5">${k === 'w' ? '💼 하는 일' : '🏠 거주지'}</span>
+            </div>`;
+
+          D[p][k].forEach((x, idx) => {
+            const xStart = posX(x[1]) + LABEL_W;
+            const xEnd = posX(Math.min(x[2], endSer)) + LABEL_W;
+            const w = Math.max(4, xEnd - xStart);
+            const label = k === 'w' ? fullLabel(x[0]) : x[0];
+            const isVertical = w < 34;
+            const isFuture = x[1] > todaySer;
+            const isSelected = state.selectedBar &&
+              state.selectedBar.person === p &&
+              state.selectedBar.kind === k &&
+              state.selectedBar.start === x[1] &&
+              state.selectedBar.raw === x[0];
+
+            let innerText = '';
+            if (w >= 14) {
+              if (w >= 110) {
+                innerText = `<span class="truncate max-w-full">${label}</span><span class="text-[10px] font-normal opacity-90">${fm(x[1])}~${fm(x[2])}</span>`;
+              } else {
+                innerText = label;
+              }
+            }
+
+            rowsHtml += `
+              <div class="gantt-bar ${isVertical ? 'vertical-text' : ''} ${isFuture ? 'future' : ''} ${isSelected ? 'selected' : ''}"
+                data-person="${p}" data-kind="${k}" data-idx="${idx}"
+                style="left:${xStart}px; width:${w}px; background-color:${color};">
+                ${innerText}
+              </div>
+            `;
+          });
+
+          rowsHtml += `</div>`;
+        });
+      });
+
+      // 오늘 기준 빨간 세로선
+      const todayX = posX(todaySer) + LABEL_W;
+      const todayLine = `
+        <div class="absolute top-0 bottom-0 w-[2.5px] bg-[#C2410C] z-10 pointer-events-none" style="left:${todayX}px">
+          <span class="sticky top-0 -translate-x-1/2 inline-block bg-[#C2410C] text-white text-[10px] font-black px-1.5 py-0.5 rounded-b shadow">오늘</span>
+        </div>
+      `;
+
+      $('#ganttCanvas').innerHTML = `<div style="width:${totalW}px; position:relative;">${axisHtml}${rowsHtml}${todayLine}</div>`;
+
+      // 막대 터치/클릭 이벤트 연결
+      $$('.gantt-bar').forEach(bar => {
+        bar.addEventListener('click', () => {
+          const p = bar.dataset.person;
+          const k = bar.dataset.kind;
+          const idx = Number(bar.dataset.idx);
+          const item = D[p][k][idx];
+          selectGanttBar(p, k, item);
+        });
+      });
+
+      if (centerToday) {
+        const sc = $('#ganttScroll');
+        sc.scrollLeft = Math.max(0, posX(todaySer) - sc.clientWidth / 2 + LABEL_W);
+      }
+    }
+
+    function selectGanttBar(p, k, item) {
+      const label = k === 'w' ? fullLabel(item[0]) : item[0];
+      state.selectedBar = {
+        person: p,
+        kind: k,
+        raw: item[0],
+        label,
+        start: item[1],
+        end: item[2]
+      };
+
+      const [ageStart] = age(p, item[1]);
+      const endRef = item[2] >= END ? todaySer : item[2];
+      const [ageEnd] = age(p, endRef);
+      const ageStr = ageStart === ageEnd ? `만 ${ageStart}세` : `만 ${ageStart}세 ~ ${ageEnd}세`;
+
+      $('#gdTitle').textContent = `[${p}] ${label}`;
+      $('#gdPeriod').textContent = `${fd(item[1])} ~ ${fd(item[2])} (${dur(item[1], item[2], todaySer)})`;
+      $('#gdAgeInfo').textContent = `당시 나이: ${ageStr}`;
+      $('#gdActionWrap').classList.remove('hidden');
+
+      renderGantt(false);
+    }
+
+    /* ==========================================================================
+       10. 앱 부트스트랩 (초기화)
+       ========================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderSummaryBadges();
+
+      $$('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          switchTab(btn.dataset.tab);
+        });
+      });
+
+      initSnapshotControls();
+      initTimelineControls();
+      initGanttControls();
+
+      // 초기 진입 화면: '그때 그 시절' (오늘 기준)
+      switchTab('snapshot');
+    });
+  </script>
 </body>
 </html>
+```
