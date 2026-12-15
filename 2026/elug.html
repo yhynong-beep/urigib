@@ -31,13 +31,17 @@ h1{font-size:24px;margin:6px 0 2px;letter-spacing:-.5px}
 .tabs{display:flex;gap:6px;margin:4px 0 10px;flex-wrap:wrap}
 .sc{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .g{position:relative}
-.gr{position:relative;height:34px;border-bottom:1px solid var(--line)}
+.gr{position:relative;height:46px;border-bottom:1px solid var(--line)}
 .gl{position:sticky;left:0;z-index:3;width:78px;height:100%;background:var(--card);font-size:11px;line-height:1.2;padding:5px 6px;border-right:1px solid var(--line);color:var(--mut)}
-.b{position:absolute;top:4px;height:26px;border-radius:6px;font-size:10px;color:#fff;overflow:hidden;white-space:nowrap;padding:5px 4px;cursor:pointer;border:1px solid var(--card);opacity:.92}
+.b{position:absolute;top:2px;height:42px;border-radius:6px;font-size:10px;line-height:1.15;color:#fff;overflow:hidden;padding:3px;cursor:pointer;border:1px solid var(--card);opacity:.92;word-break:break-all;display:flex;align-items:center;justify-content:center;text-align:center}
+.b.v{writing-mode:vertical-rl;font-size:9px;padding:2px 0;line-height:1}
+.b.s{font-weight:700;font-size:11px;opacity:1}
+.b.v.s{font-size:9px}
 .b.f{opacity:.4}
-.ax{position:relative;height:22px;border-bottom:1px solid var(--line);font-size:10px;color:var(--mut)}
+.ax{position:relative;height:34px;border-bottom:1px solid var(--line);font-size:10px;color:var(--mut)}
 .ax span{position:absolute;top:4px;border-left:1px solid var(--line);padding-left:3px}
 .td{position:absolute;top:0;bottom:0;width:2px;background:var(--ac);z-index:2}
+.ax .mo{top:19px;font-size:8px;color:var(--mut);font-weight:400}
 .leg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mut);margin:10px 2px}
 .it{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .it.now{background:color-mix(in srgb,var(--ac) 10%,transparent);margin:0 -8px;padding:10px 8px;border-radius:10px}
@@ -51,38 +55,8 @@ h1{font-size:24px;margin:6px 0 2px;letter-spacing:-.5px}
 <body>
 <div class="w">
 <h1>나의 인생지도</h1>
-<div class="sub">날짜를 고르면 그때의 나이, 하는 일, 사는 곳을 보여줍니다.</div>
-
-<div class="card">
-  <div class="dt">
-    <button id="m1">◀ 1년</button>
-    <input type="date" id="d" min="1962-01-01" max="2099-12-31">
-    <button id="p1">1년 ▶</button>
-    <button id="tn" class="on">오늘</button>
-  </div>
-  <div id="hero"></div>
-</div>
-
-<div class="tabs">
-  <button class="chip on" data-v="g">한눈에</button>
-  <button class="chip" data-v="l">연표</button>
-</div>
-
-<div id="vg">
-  <div class="sc"><div class="g" id="g"></div></div>
-  <div class="leg" id="leg"></div>
-  <div class="sub">막대를 누르면 그 시기로 이동합니다.</div>
-</div>
-
-<div id="vl" hidden>
-  <div class="tabs" id="pp"></div>
-  <div class="tabs">
-    <button class="chip on" data-k="w">하는 일</button>
-    <button class="chip" data-k="r">거주지</button>
-  </div>
-  <input id="q" placeholder="검색 (예: 중학교, 거제, 군인)">
-  <div id="list"></div>
-</div>
+<div class="tabs"><button class="chip" id="zo">－ 줄이기</button><button class="chip" id="zi">＋ 키우기</button></div>
+<div class="sc"><div class="g" id="g"></div></div>
 </div>
 
 <script>
@@ -93,8 +67,11 @@ const dt=n=>new Date(E0+n*864e5);
 const ser=d=>Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-E0)/864e5);
 const iso=n=>dt(n).toISOString().slice(0,10);
 const fm=n=>n>=END?'현재':dt(n).getUTCFullYear()+'.'+String(dt(n).getUTCMonth()+1).padStart(2,'0');
-const C={kid:['어린 시절','#f59e0b'],school:['학창 시절','#3b82f6'],army:['군복무','#65a30d'],social:['사회생활','#8b5cf6'],work:['근무','#0d9488'],retire:['퇴직','#e11d48'],home:['가사','#a8a29e'],live:['거주','#64748b']};
-function cat(l,k){if(k==='r')return'live';if(/살$/.test(l))return'kid';if(/^(초|중|고|대)\d$/.test(l))return'school';if(l.includes('군인'))return'army';if(l.includes('사회생활'))return'social';if(l.includes('퇴직'))return'retire';if(l.includes('가사'))return'home';return'work'}
+const C=Object.fromEntries(Object.entries({'어린 시절':'#f59e0b','초등학교':'#0ea5e9','중학교':'#3b82f6','고등학교':'#6366f1','대학교':'#a855f7','군복무':'#65a30d','사회생활':'#ec4899','유치원 근무':'#14b8a6','초등학교 근무':'#0d9488','중학교 근무':'#0f766e','가사':'#a8a29e','퇴직':'#e11d48','거주':'#64748b'}).map(([k,v])=>[k,[k,v]]));
+const SN={초:'초등학교',중:'중학교',고:'고등학교',대:'대학교'};
+function cat(l,k){if(k==='r')return'거주';if(/살$/.test(l))return'어린 시절';const m=l.match(/^(초|중|고|대)\d$/);if(m)return SN[m[1]];if(l.includes('군인'))return'군복무';if(l.includes('사회생활'))return'사회생활';if(l.includes('퇴직'))return'퇴직';if(l.includes('가사'))return'가사';if(l.includes('유치원'))return'유치원 근무';if(l.includes('초등학교'))return'초등학교 근무';return'중학교 근무'}
+const full=l=>{const m=l.match(/^(초|중|고|대)(\d)$/);return m?SN[m[1]]+' '+m[2]+'학년':l};
+function stg(p){const o=[];D[p].w.forEach(x=>{const n=cat(x[0],'w'),L=o[o.length-1];if(L&&L[0]===n&&x[1]<=L[2]+3)L[2]=x[2];else o.push([n,x[1],x[2]])});return o}
 const find=(L,n)=>L.find(x=>x[1]<=n&&n<=x[2]);
 function dur(s,e){const m=Math.round((e-s+1)/30.44),y=Math.floor(m/12),o=m%12;return(y?y+'년 ':'')+(o?o+'개월':'')||'1개월 미만'}
 function age(p,n){const b=dt(D[p].b),c=dt(n);let a=c.getUTCFullYear()-b.getUTCFullYear();if(c.getUTCMonth()*100+c.getUTCDate()<b.getUTCMonth()*100+b.getUTCDate())a--;return[a,c.getUTCFullYear()-b.getUTCFullYear()+1]}
@@ -102,49 +79,25 @@ const today=ser(new Date());
 let cur=today,person=P[0],kind='w';
 const $=s=>document.querySelector(s);
 
-function hero(){
-  $('#d').value=iso(cur);
-  $('#tn').classList.toggle('on',cur===today);
-  $('#hero').innerHTML=P.map(p=>{
-    if(cur<D[p].b)return`<div class="pc"><div class="who">${p}</div><div class="rw"><small>아직 태어나기 전</small></div></div>`;
-    const[m,k]=age(p,cur),w=find(D[p].w,cur),r=find(D[p].r,cur);
-    let h=`<div class="pc"><div class="who">${p}<span class="age">만 ${m}세 · ${k}살</span>${cur>today?'<span class="tag">예정</span>':''}</div>`;
-    if(w)h+=`<div class="rw"><span class="dot" style="background:${C[cat(w[0])][1]}"></span><b>${w[0]}</b><small>${fm(w[1])} ~ ${fm(w[2])} · ${dur(w[1],cur)}째</small></div>`;
-    if(r)h+=`<div class="rw"><span class="dot" style="background:${C.live[1]}"></span><b>${r[0]}</b><small>${fm(r[1])} ~ ${fm(r[2])} · ${dur(r[1],cur)}째</small></div>`;
-    return h+'</div>'}).join('');
-  document.querySelectorAll('.td').forEach(e=>e.style.left=pos(cur)+78+'px');
-}
-const YW=18,G0=Y0-30,pos=n=>(n-G0)/365.25*YW;
+const PC={'류홍률':{s:'#1e40af',w:'#2563eb',r:'#0284c7'},'최옥임':{s:'#065f46',w:'#059669',r:'#0f766e'}};
+let YW=44;
+const mon=y=>{let s='';if(YW<60)return s;const st=YW>=160?1:3;for(let m=st;m<12;m+=st)s+=`<span class="mo" style="left:${pos(ser(new Date(y,m,1)))+78}px">${m+1}월</span>`;return s};const G0=Y0-30,pos=n=>(n-G0)/365.25*YW;
 function gantt(){
   const last=2030,W=pos(ser(new Date(last,0,1)))+78;
-  let h=`<div style="width:${W}px"><div class="ax"><div class="gl" style="position:absolute;height:22px"></div>`;
-  for(let y=1965;y<=last;y+=5)h+=`<span style="left:${pos(ser(new Date(y,0,1)))+78}px">${y}</span>`;
+  let h=`<div style="width:${W}px"><div class="ax"><div class="gl" style="position:absolute;height:34px"></div>`;
+  for(let y=1962;y<=last;y++)h+=mon(y)+`<span style="left:${pos(ser(new Date(y,0,1)))+78}px${y%10===0?';font-weight:700;color:var(--fg)':''}">${y%(YW>=34?1:YW>=20?2:5)===0?y:''}</span>`;
   h+='</div>';
   P.forEach(p=>['w','r'].forEach(k=>{
-    h+=`<div class="gr"><div class="gl">${p}<br>${k==='w'?'하는 일':'거주지'}</div>`;
-    D[p][k].forEach(x=>{const l=pos(x[1])+78,w=Math.max(3,pos(Math.min(x[2],ser(new Date(last,0,1))))-pos(x[1])),c=C[cat(x[0],k)][1];
-      h+=`<div class="b${x[1]>today?' f':''}" data-s="${x[1]}" title="${p}: ${x[0]} (${fm(x[1])}~${fm(x[2])})" style="left:${l}px;width:${w}px;background:${c}">${w>46?x[0]:''}</div>`});
+    h+=`<div class="gr"${k==='r'?' style="border-bottom:3px solid var(--line)"':''}><div class="gl" style="border-left:5px solid ${PC[p].w};color:${PC[p].w};font-weight:700">${p}<br>${k==='s'?'단계':k==='w'?'하는 일':'거주지'}</div>`;
+    (k==='s'?stg(p):D[p][k]).forEach(x=>{const l=pos(x[1])+78,w=Math.max(3,pos(Math.min(x[2],ser(new Date(last,0,1))))-pos(x[1])),big=k==='s',c=PC[p][k];
+      h+=`<div class="b${w<30?' v':''}${big?' s':''}${x[1]>today?' f':''}" data-s="${x[1]}" title="${p}: ${x[0]} (${fm(x[1])}~${fm(x[2])})" style="left:${l}px;width:${w}px;background:${c}">${w<12?'':w>=90?x[0]+'<br>'+fm(x[1])+'~'+fm(x[2]):x[0]}</div>`});
     h+='</div>'}));
-  $('#g').innerHTML=h+'<div class="td"></div></div>';
-  $('#g').onclick=e=>{const b=e.target.closest('.b');if(b){cur=+b.dataset.s;hero();scrollTo({top:0,behavior:'smooth'})}};
-  $('#leg').innerHTML=Object.values(C).map(v=>`<span><span class="dot" style="background:${v[1]}"></span> ${v[0]}</span>`).join('');
-  const sc=$('.sc');sc.scrollLeft=pos(today)-sc.clientWidth/2+78;
+  $('#g').innerHTML=h+`<div class="td" style="left:${pos(today)+78}px"></div></div>`;
+  const sc=$('.sc');sc.scrollLeft=pos(cur)-sc.clientWidth/2+78;
 }
-function list(){
-  const q=$('#q').value.trim(),L=D[person][kind].filter(x=>!q||x[0].includes(q));
-  $('#list').innerHTML=L.length?L.map(x=>{const now=x[1]<=today&&today<=x[2],c=C[cat(x[0],kind)];
-    return`<div class="it${now?' now':''}${x[1]>today?' f':''}"><span class="dot" style="background:${c[1]};margin-top:7px"></span><div><b>${x[0]}${now?'<span class="tag">지금</span>':''}${x[1]>today?'<span class="tag">예정</span>':''}</b><small>${fm(x[1])} ~ ${fm(x[2])}${x[2]<END?' · '+dur(x[1],x[2]):''} · 만 ${age(person,x[1])[0]}세 시작 · ${c[0]}</small></div></div>`}).join(''):'<div class="em">결과가 없습니다</div>';
-}
-$('#d').onchange=e=>{const d=e.target.valueAsDate;if(d){cur=Math.round((d-E0)/864e5);hero()}};
-$('#m1').onclick=()=>{cur=ser(new Date(dt(cur).getUTCFullYear()-1,dt(cur).getUTCMonth(),dt(cur).getUTCDate()));hero()};
-$('#p1').onclick=()=>{cur=ser(new Date(dt(cur).getUTCFullYear()+1,dt(cur).getUTCMonth(),dt(cur).getUTCDate()));hero()};
-$('#tn').onclick=()=>{cur=today;hero()};
-document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on',x===b));$('#vg').hidden=b.dataset.v!=='g';$('#vl').hidden=b.dataset.v!=='l'});
-document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{kind=b.dataset.k;document.querySelectorAll('[data-k]').forEach(x=>x.classList.toggle('on',x===b));list()});
-$('#pp').innerHTML=P.map((p,i)=>`<button class="chip${i?'':' on'}" data-p="${p}">${p}</button>`).join('');
-document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{person=b.dataset.p;document.querySelectorAll('[data-p]').forEach(x=>x.classList.toggle('on',x===b));list()});
-$('#q').oninput=list;
-gantt();hero();list();
+$('#zi').onclick=()=>{YW=Math.min(300,Math.round(YW*1.4));gantt()};
+$('#zo').onclick=()=>{YW=Math.max(14,Math.round(YW/1.4));gantt()};
+gantt();
 </script>
 </body>
 </html>
