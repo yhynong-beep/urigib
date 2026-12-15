@@ -718,8 +718,13 @@ function findItem(list, n) {
   return list[list.length - 1];
 }
 
+const today = Math.max(Y0, Math.min(END, ser(new Date())));
+
+/* 진행 중(END 이상 또는 미래) 구간은 오늘(today)까지만 경과 기간으로 계산 */
 function dur(s, e) {
-  const m = Math.round((e - s + 1) / 30.44);
+  const effEnd = (e >= END || e > today) ? today : e;
+  if (effEnd < s) return "예정";
+  const m = Math.round((effEnd - s + 1) / 30.44);
   const y = Math.floor(m / 12);
   const o = m % 12;
   return (y ? y + "년 " : "") + (o ? o + "개월" : "") || "1개월 미만";
@@ -733,7 +738,6 @@ function age(p, n) {
   return { man: Math.max(0, man), kor: Math.max(1, kor) };
 }
 
-const today = Math.max(Y0, Math.min(END, ser(new Date())));
 let cur = today;
 let activeTab = "snap";
 let filterPerson = "전체";
@@ -882,6 +886,8 @@ function renderSnap() {
     const rCat = rHit ? cat(rHit[0], "r") : "";
     const wColor = CAT_COLORS[wCat] || accent;
     const rColor = CAT_COLORS[rCat] || accent;
+    const wOngoing = wHit && (wHit[2] >= END || wHit[2] > today);
+    const rOngoing = rHit && (rHit[2] >= END || rHit[2] > today);
 
     html += `
       <div class="person-box ${cls}">
@@ -894,7 +900,7 @@ function renderSnap() {
           <div>
             <span class="info-label">하는 일 / 소속 (${wCat})</span>
             <div class="info-main">${wHit ? fullLabel(wHit[0]) : "기록 없음"}</div>
-            ${wHit ? `<div class="info-period">${fd(wHit[1])} ~ ${fd(wHit[2])} (${dur(wHit[1], wHit[2])})</div>` : ""}
+            ${wHit ? `<div class="info-period">${fd(wHit[1])} ~ ${fd(wHit[2])} (${wOngoing ? "현재까지 " + dur(wHit[1], wHit[2]) : dur(wHit[1], wHit[2])})</div>` : ""}
           </div>
         </div>
         <div class="info-item">
@@ -902,7 +908,7 @@ function renderSnap() {
           <div>
             <span class="info-label">거주지</span>
             <div class="info-main">${rHit ? rHit[0] : "기록 없음"}</div>
-            ${rHit ? `<div class="info-period">${fd(rHit[1])} ~ ${fd(rHit[2])} (${dur(rHit[1], rHit[2])})</div>` : ""}
+            ${rHit ? `<div class="info-period">${fd(rHit[1])} ~ ${fd(rHit[2])} (${rOngoing ? "현재까지 " + dur(rHit[1], rHit[2]) : dur(rHit[1], rHit[2])})</div>` : ""}
           </div>
         </div>
       </div>
@@ -1008,12 +1014,13 @@ function renderList() {
     const isNow = r.s <= today && today <= r.e;
     const isFuture = r.s > today;
     const a = age(r.person, r.s);
+    const durLabel = (r.e >= END || r.e > today) ? "현재까지 " + dur(r.s, r.e) : dur(r.s, r.e);
     html += `
       <div class="tl-item${isNow ? " now" : ""}${isFuture ? " future" : ""}">
         <span class="tl-badge" style="background:${r.color}">${r.person}<br>${r.kind === "r" ? "거주" : r.cName}</span>
         <div class="tl-body">
           <div class="tl-title">${r.title}${isNow ? ' <span class="badge-now">현재</span>' : ""}</div>
-          <div class="tl-meta">${fd(r.s)} ~ ${fd(r.e)} (${dur(r.s, r.e)}) · 시작 만 ${a.man}세</div>
+          <div class="tl-meta">${fd(r.s)} ~ ${fd(r.e)} (${durLabel}) · 시작 만 ${a.man}세</div>
         </div>
         <button class="tl-go" type="button" data-d="${r.s}">그때 보기</button>
       </div>
@@ -1073,9 +1080,10 @@ function updateGanttInfo() {
   const { person, kind, label, s, e } = selectedGantt;
   const aStart = age(person, s);
   const aEnd = age(person, Math.min(e, today));
+  const durText = (e >= END || e > today) ? "현재까지 " + dur(s, e) : dur(s, e);
   box.innerHTML = `
     <strong>${person} · ${fullLabel(label)} (${kind === "r" ? "거주지" : "하는 일"})</strong>
-    <div>기간: ${fd(s)} ~ ${fd(e)} (${dur(s, e)}) · 당시 만 ${aStart.man}세${e <= today ? ` → 만 ${aEnd.man}세` : ""}</div>
+    <div>기간: ${fd(s)} ~ ${fd(e)} (${durText}) · 당시 만 ${aStart.man}세${e <= today ? ` → 만 ${aEnd.man}세` : ""}</div>
     <button class="btn-jump" id="jumpFromGantt" type="button">이 시점(${fd(s)}) '그때 그 시절'로 보기</button>
   `;
   $("#jumpFromGantt").onclick = () => {
