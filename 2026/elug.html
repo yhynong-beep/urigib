@@ -52,7 +52,7 @@
   --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
 }
 html {
-  scroll-padding-top: env(safe-area-inset-top, 0px);
+  scroll-padding-top: calc(64px + env(safe-area-inset-top, 0px));
   -webkit-text-size-adjust: 100%;
 }
 * {
@@ -66,7 +66,7 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
   font-size: 16px;
   line-height: 1.55;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 .wrap {
   max-width: 780px;
@@ -80,7 +80,7 @@ body {
   align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 h1 {
   font-size: 25px;
@@ -112,30 +112,37 @@ h1 {
   box-shadow: var(--shadow);
 }
 
-/* 메인 탭 */
+/* 상단 고정 메인 탭 */
 .main-tabs {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 14px;
+  gap: 7px;
+  background: var(--bg);
+  margin: 0 -14px 14px;
+  padding: 8px 14px 10px;
+  border-bottom: 1px solid var(--line);
 }
 .main-tab {
-  min-height: 48px;
-  padding: 10px 6px;
-  border-radius: 14px;
+  min-height: 46px;
+  padding: 8px 4px;
+  border-radius: 13px;
   border: 1.5px solid var(--line);
   background: var(--card);
   color: var(--fg);
   font: inherit;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 700;
+  letter-spacing: -0.3px;
+  white-space: nowrap;
   cursor: pointer;
   box-shadow: var(--shadow);
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  line-height: 1.25;
 }
 .main-tab.active {
   background: var(--ac);
@@ -703,16 +710,6 @@ function fullLabel(l) {
   return m ? `${SN[m[1]]} ${m[2]}학년` : l;
 }
 
-function stg(p) {
-  const o = [];
-  D[p].w.forEach(x => {
-    const n = cat(x[0], "w"), L = o[o.length - 1];
-    if (L && L[0] === n && x[1] <= L[2] + 3) L[2] = x[2];
-    else o.push([n, x[1], x[2]]);
-  });
-  return o;
-}
-
 function findItem(list, n) {
   if (!list || !list.length) return null;
   const hit = list.find(x => x[1] <= n && n <= x[2]);
@@ -777,6 +774,7 @@ function setTab(tab) {
     $("#tab" + cap).setAttribute("aria-selected", String(t === tab));
     $("#view" + cap).classList.toggle("hidden", t !== tab);
   });
+  window.scrollTo({ top: 0, behavior: "smooth" });
   if (tab === "snap") renderSnap();
   if (tab === "list") renderList();
   if (tab === "gantt") {
@@ -916,18 +914,6 @@ function renderSnap() {
 /* 한눈에 연표 렌더링 */
 function initListFilters() {
   const pBox = $("#personChips");
-  ["전체", ...P].forEach(p => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "chip" + (filterPerson === p ? " on" : "");
-    b.textContent = p;
-    b.onclick = () => {
-      filterPerson = p;
-      initListFilters();
-      renderList();
-    };
-    pBox.appendChild(b);
-  });
   pBox.innerHTML = "";
   ["전체", ...P].forEach(p => {
     const b = document.createElement("button");
