@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>왕초보용 홈택스 부가가치세 신고·납부 따라하기</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      line-height: 1.7;
+      padding: 14px;
+      font-size: 18px;
+    }
+    .container {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+    header {
+      background-color: #1e40af;
+      color: #ffffff;
+      padding: 24px 18px;
+      border-radius: 16px;
+      margin-bottom: 14px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+    header h1 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      letter-spacing: -0.5px;
+    }
+    header p {
+      font-size: 16px;
+      color: #dbeafe;
+      font-weight: 500;
+    }
+    .guide-bar {
+      background-color: #eff6ff;
+      color: #1e3a8a;
+      border: 2px solid #60a5fa;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .progress-box {
+      background-color: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .progress-text {
+      font-size: 18px;
+      font-weight: 800;
+      color: #1e40af;
+      margin-bottom: 10px;
+    }
+    .progress-bar-bg {
+      width: 100%;
+      height: 16px;
+      background-color: #e2e8f0;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background-color: #2563eb;
+      transition: width 0.25s ease;
+    }
+    .controls-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .btn-small {
+      flex: 1;
+      background-color: #f1f5f9;
+      color: #1e293b;
+      border: 1.5px solid #94a3b8;
+      border-radius: 10px;
+      padding: 10px 6px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .section-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 20px 0 10px 4px;
+      padding-left: 10px;
+      border-left: 5px solid #1e40af;
+    }
+    .acc-item {
+      background-color: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    }
+    .acc-item.checked {
+      background-color: #eff6ff;
+      border-color: #60a5fa;
+    }
+    .acc-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 14px;
+    }
+    .acc-head input[type="checkbox"] {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      accent-color: #1e40af;
+      cursor: pointer;
+    }
+    .acc-toggle {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: none;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      padding: 0;
+      color: #0f172a;
+      font-family: inherit;
+    }
+    .acc-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .step-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background-color: #1e40af;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .step-badge.green {
+      background-color: #047857;
+    }
+    .step-badge.orange {
+      background-color: #b45309;
+    }
+    .acc-title {
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+    .acc-item.checked .acc-title {
+      text-decoration: line-through;
+      color: #64748b;
+    }
+    .acc-arrow {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #1e40af;
+      background-color: #dbeafe;
+      padding: 5px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .acc-body {
+      display: none;
+      border-top: 2px solid #e2e8f0;
+      background-color: #ffffff;
+      padding: 16px 14px;
+    }
+    .acc-item.open .acc-body {
+      display: block;
+    }
+    .acc-item.open .acc-arrow {
+      background-color: #1e40af;
+      color: #ffffff;
+    }
+    .num-list {
+      list-style: none;
+      counter-reset: step-counter;
+    }
+    .num-list li {
+      counter-increment: step-counter;
+      position: relative;
+      padding-left: 32px;
+      margin-bottom: 14px;
+      font-size: 17px;
+      color: #1e293b;
+      line-height: 1.65;
+    }
+    .num-list li:last-child {
+      margin-bottom: 0;
+    }
+    .num-list li::before {
+      content: counter(step-counter);
+      position: absolute;
+      left: 0;
+      top: 3px;
+      width: 24px;
+      height: 24px;
+      background-color: #1e40af;
+      color: #ffffff;
+      border-radius: 50%;
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-chip {
+      display: inline-block;
+      background-color: #e2e8f0;
+      color: #0f172a;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: 15.5px;
+      font-weight: 800;
+      margin: 0 2px;
+    }
+    .btn-chip.blue {
+      background-color: #dbeafe;
+      color: #1e3a8a;
+      border-color: #60a5fa;
+    }
+    .tip-box {
+      background-color: #fffbeb;
+      border: 2px solid #f59e0b;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 14px;
+      font-size: 15.5px;
+      color: #78350f;
+      line-height: 1.6;
+    }
+    .tip-box strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #92400e;
+      font-size: 16px;
+    }
+    .warn-box {
+      background-color: #fef2f2;
+      border: 2px solid #ef4444;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 14px;
+      font-size: 15.5px;
+      color: #7f1d1d;
+      line-height: 1.6;
+    }
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+    .info-table th, .info-table td {
+      border: 1.5px solid #cbd5e1;
+      padding: 9px 10px;
+      text-align: left;
+    }
+    .info-table th {
+      background-color: #eff6ff;
+      color: #1e3a8a;
+      font-weight: 800;
+    }
+    .footer-card {
+      background-color: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 16px;
+      text-align: center;
+    }
+    .btn-link {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background-color: #1e40af;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 800;
+      padding: 14px;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+    .btn-link.green {
+      background-color: #047857;
+    }
+    .btn-reset {
+      display: block;
+      width: 100%;
+      background-color: #f8fafc;
+      color: #475569;
+      border: 1.5px solid #94a3b8;
+      font-size: 15.5px;
+      font-weight: 700;
+      padding: 11px;
+      border-radius: 10px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+    footer {
+      text-align: center;
+      font-size: 14px;
+      color: #64748b;
+      margin-top: 16px;
+      padding-bottom: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>부가가치세 신고·납부<br>왕초보 따라하기</h1>
+      <p>홈택스(PC) · 손택스(모바일) 화면 버튼 순서 그대로 정리</p>
+    </header>
+
+    <div class="guide-bar">
+      각 순서를 누르면 자세한 설명이 펼쳐집니다.<br>따라 하신 뒤 왼쪽 네모 칸(체크)을 눌러 보세요.
+    </div>
+
+    <div class="progress-box">
+      <div class="progress-text" id="progressText">진행 현황: 0 / 7 완료 (0%)</div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+      <div class="controls-row">
+        <button type="button" class="btn-small" id="expandAllBtn">모두 펼치기</button>
+        <button type="button" class="btn-small" id="collapseAllBtn">모두 접기</button>
+      </div>
+    </div>
+
+    <div class="section-title">신고 기간 및 사전 확인</div>
+
+    <!-- 순서 1 -->
+    <div class="acc-item" id="item-v1">
+      <div class="acc-head">
+        <input type="checkbox" id="v1">
+        <button type="button" class="acc-toggle" aria-expanded="false">
+          <div class="acc-title-wrap">
+            <span class="step-badge">순서 1</span>
+            <span class="acc-title">내 사업자 유형과 신고 기간 확인</span>
+          </div>
+          <span class="acc-arrow">보기</span>
+        </button>
+      </div>
+      <div class="acc-body">
+        <table class="info-table">
+          <tr>
+            <th>사업자 유형</th>
+            <th>신고·납부 기간</th>
+          </tr>
+          <tr>
+            <td><strong>일반과세자</strong></td>
+            <td>1월 1일~25일 (하반기)<br>7월 1일~25일 (상반기)</td>
+          </tr>
+          <tr>
+            <td><strong>간이과세자</strong></td>
+            <td>매년 1월 1일~25일 (1년치 한 번)</td>
+          </tr>
+        </table>
+        <div class="tip-box">
+          <strong>왕초보 팁!</strong>
+          매출이 하나도 없어도 기간 안에 <strong>‘무실적 신고’</strong>를 꼭 하셔야 가산세를 피할 수 있습니다.
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">홈택스 부가세 신고 따라하기</div>
+
+    <!-- 순서 2 -->
+    <div class="acc-item" id="item-v2">
+      <div class="acc-head">
+        <input type="checkbox" id="v2">
+        <button type="button" class="acc-toggle" aria-expanded="false">
+          <div class="acc-title-wrap">
+            <span class="step-badge green">순서 2</span>
+            <span class="acc-title">홈택스 로그인 및 부가세 메뉴 찾기</span>
+          </div>
+          <span class="acc-arrow">보기</span>
+        </button>
+      </div>
+      <div class="acc-body">
+        <ol class="num-list">
+          <li>컴퓨터에서 <span class="btn-chip blue">국세청 홈택스</span>(www.hometax.go.kr)에 들어가 오른쪽 위 <span class="btn-chip">로그인</span>을 누릅니다. (휴대폰은 <strong>손택스</strong> 앱 실행)</li>
+          <li><strong>간편인증</strong>(카카오·네이버·토스 등)으로 본인인증을 마칩니다.</li>
+          <li>맨 위 메뉴에서 <span class="btn-chip">세금신고</span> → <span class="btn-chip">부가가치세 신고</span>를 차례로 누릅니다.</li>
+          <li>본인 유형에 맞게 <span class="btn-chip blue">일반과세자 신고</span> 또는 <span class="btn-chip blue">간이과세자 신고</span> 아래의 <span class="btn-chip">정기신고</span> 버튼을 누릅니다.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- 순서 3 -->
+    <div class="acc-item" id="item-v3">
+      <div class="acc-head">
+        <input type="checkbox" id="v3">
+        <button type="button" class="acc-toggle" aria-expanded="false">
+          <div class="acc-title-wrap">
+            <span class="step-badge green">순서 3</span>
+            <span class="acc-title">사업자등록번호 조회 및 기본정보 확인</span>
+          </div>
+          <span class="acc-arrow">보기</span>
+        </button>
+      </div>
+      <div class="acc-body">
+        <ol class="num-list">
+          <li><strong>기본정보 입력</strong> 화면에서 <strong>사업자등록번호</strong>를 확인하고 오른쪽 <span class="btn-chip blue">확인</span> 버튼을 누릅니다.</li>
+          <li>상호명, 대표자 성명, 사업장 주소, 휴대폰 번호가 맞는지 눈으로 확인합니다.</li>
+          <li>맨 아래 <span class="btn-chip blue">저장 후 다음이동</span> 버튼을 누릅니다.</li>
+        </ol>
+        <div class="tip-box">
+          <strong>매출이 0원(무실적)일 때!</strong>
+          화면에 <span class="btn-chip">무실적 신고</span> 버튼이 보이면 그 버튼만 누르고 바로 제출하시면 1분 만에 끝납니다.
+        </div>
+      </div>
+    </div>
+
+    <!-- 순서 4 -->
+    <div class="acc-item" id="item-v4">
+      <div class="acc-head">
+        <input type="checkbox" id="v4">
+        <button type="button" class="acc-toggle" aria-expanded="false">
+          <div class="acc-title-wrap">
+            <span class="step-badge green">순서 4</span>
+            <span class="acc-title">매출(번 돈) · 매입(쓴 돈) 입력하기</span>
+          </div>
+          <span class="acc-arrow">보기</span>
+        </button>
+      </div>
+      <div class="acc-body">
+        <ol class="num-list">
+          <li><strong>매출(과세표준)</strong> 화면에서 전자세금계산서·카드매출·현금영수증 내역 옆의 <span class="btn-chip blue">조회</span> 또는 <span class="btn-chip">불러오기</span> 버튼을 눌러 금액을 채웁니다.</li>
+          <li>누락된 종이세금계산서나 순수 현금 매출이 있다면 해당 칸에 직접 숫자를 적고 저장합니다.</li>
+          <li><strong>매입(사업용 경비)</strong> 화면에서도 전자세금계산서·사업용 신용카드·현금영수증 <span class="btn-chip blue">불러오기</span>를 눌러 공제받을 금액을 확인합니다.</li>
+          <li>확인이 끝나면 <span class="btn-chip blue">저장 후 다음이동</span>을 누릅니다.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- 순서 5 -->
+    <div class="acc-item" id="item-v5">
+      <div class="acc-head">
+        <input type="checkbox" id="v5">
+        <button type="button" class="acc-toggle" aria-expanded="false">
+          <div class="acc-title-wrap">
+            <span class="step-badge green">순서 5</span>
+            <span class="acc-title">낼 세금 확인 및 신고서 제출</span>
+          </div>
+          <span class="acc-arrow">보기</span>
+        </button>
+      </div>
+      <div class="acc-body">
+        <ol class="num-list">
+          <li>맨 아래 <strong>‘납부할 세액(환급받을 세액)’</strong> 숫자를 확인합니다.</li>
+          <li><strong>마이너스(-)</strong>면 돌려받는 돈(환급)이므로 <strong>환급 계좌(은행명·계좌번호)</strong>를 입력합니다.</li>
+          <li><strong>플러스(+)</strong>면 내야 할 부가가치세입니다.</li>
+          <li><span class="btn-chip blue">신고서 입력완료</span> → <span class="btn-chip blue">신고서 제출하기</span> 버튼을 차례로 누르고 <strong>접수증</strong>을 확인합니다.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="section-title">부가가치세 납부하기</div>
+
+    <!-- 순서 6 -->
+    <div class="acc-item" id="item-v6">
+      <div class="acc-head">
+        <input type="checkbox" id="v6">
+        <button type="button" class="acc-toggle" aria-expanded="false">
+          <div class="acc-title-wrap">
+            <span class="step-badge orange">순서 6</span>
+            <span class="acc-title">홈택스에서 바로 납부하기 (계좌·카드)</span>
+          </div>
+          <span class="acc-arrow">보기</span>
+        </button>
+      </div>
+      <div class="acc-body">
+        <ol class="num-list">
+          <li>접수증 화면에서 <span class="btn-chip blue">납부하기</span>를 누르거나, 홈택스 메뉴 <span class="btn-chip">납부·고지·환급</span> → <span class="btn-chip">세금납부</span> → <span class="btn-chip">납부할 세액 조회/납부</span>로 들어갑니다.</li>
+          <li><strong>계좌이체(가장 추천):</strong> 별도 수수료 없이 본인 명의 은행 계좌로 바로 납부됩니다.</li>
+          <li><strong>신용·체크카드:</strong> 카드 납부도 가능하지만 소정의 <strong>수수료</strong>(신용카드 0.8%, 체크카드 0.5%)가 본인 부담으로 붙습니다.</li>
+          <li>다른 방법으로 내고 싶다면 <span class="btn-chip">납부서 출력</span>을 눌러 <strong>전자납부번호(19자리)</strong>를 확인해 휴대폰 뱅킹 앱의 [국세 납부]로 이체하거나 은행·우체국 창구에서 납부하세요.</li>
+        </ol>
+        <div class="warn-box">
+          <strong>기한 엄수!</strong>
+          신고만 하고 돈을 안 내면 납부지연 가산세가 붙습니다. 꼭 <strong>25일 마감 전</strong>까지 납부를 마쳐주세요.
+        </div>
+      </div>
+    </div>
+
+    <!-- 순서 7 -->
+    <div class="acc-item" id="item-v7">
+      <div class="acc-head">
+        <input type="checkbox" id="v7">
+        <button type="button" class="acc-toggle" aria-expanded="false">
+          <div class="acc-title-wrap">
+            <span class="step-badge orange">순서 7</span>
+            <span class="acc-title">최종 납부 완료 확인</span>
+          </div>
+          <span class="acc-arrow">보기</span>
+        </button>
+      </div>
+      <div class="acc-body">
+        <ol class="num-list">
+          <li>홈택스 <span class="btn-chip">납부·고지·환급</span> → <span class="btn-chip">납부내역 조회</span>에서 방금 낸 부가가치세가 정상 처리되었는지 확인합니다.</li>
+          <li>참고로 부가가치세는 <strong>지방소득세(10%)를 따로 내지 않습니다.</strong> (국세 한 번으로 끝!)</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="footer-card">
+      <p style="font-size:16px; font-weight:700; color:#334155; margin-bottom:6px;">중간에 막히시면 국세청에 물어보세요</p>
+      <a class="btn-link" href="https://www.hometax.go.kr" target="_blank" rel="noopener noreferrer">국세청 홈택스 바로가기</a>
+      <a class="btn-link green" href="tel:126">국세상담센터 126 전화 연결</a>
+      <button type="button" class="btn-reset" id="resetBtn">체크 표시 모두 초기화</button>
+    </div>
+
+    <footer>
+      체크한 내용은 휴대폰 브라우저에 자동 저장됩니다.
+    </footer>
+  </div>
+
+  <script>
+    const accItems = document.querySelectorAll('.acc-item');
+    const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+    const progressText = document.getElementById('progressText');
+    const progressBar = document.getElementById('progressBar');
+    const expandAllBtn = document.getElementById('expandAllBtn');
+    const collapseAllBtn = document.getElementById('collapseAllBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const storageKey = 'vat_tax_beginner_v1';
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+        checkboxes.forEach(cb => {
+          cb.checked = !!saved[cb.id];
+          updateItemChecked(cb);
+        });
+      } catch (e) {}
+      updateProgress();
+    }
+
+    function saveState() {
+      const state = {};
+      checkboxes.forEach(cb => {
+        state[cb.id] = cb.checked;
+      });
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function updateItemChecked(cb) {
+      const item = cb.closest('.acc-item');
+      if (item) {
+        if (cb.checked) {
+          item.classList.add('checked');
+        } else {
+          item.classList.remove('checked');
+        }
+      }
+    }
+
+    function setItemOpen(item, isOpen) {
+      const btn = item.querySelector('.acc-toggle');
+      const arrow = item.querySelector('.acc-arrow');
+      if (isOpen) {
+        item.classList.add('open');
+        if (btn) btn.setAttribute('aria-expanded', 'true');
+        if (arrow) arrow.textContent = '접기';
+      } else {
+        item.classList.remove('open');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+        if (arrow) arrow.textContent = '보기';
+      }
+    }
+
+    function updateProgress() {
+      const total = checkboxes.length;
+      let done = 0;
+      checkboxes.forEach(cb => {
+        if (cb.checked) done++;
+      });
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+      progressText.textContent = `진행 현황: ${done} / ${total} 완료 (${pct}%)`;
+      progressBar.style.width = `${pct}%`;
+    }
+
+    accItems.forEach(item => {
+      const toggleBtn = item.querySelector('.acc-toggle');
+      const cb = item.querySelector('input[type="checkbox"]');
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          const willOpen = !item.classList.contains('open');
+          setItemOpen(item, willOpen);
+        });
+      }
+
+      if (cb) {
+        cb.addEventListener('change', () => {
+          updateItemChecked(cb);
+          saveState();
+          updateProgress();
+        });
+      }
+    });
+
+    expandAllBtn.addEventListener('click', () => {
+      accItems.forEach(item => setItemOpen(item, true));
+    });
+
+    collapseAllBtn.addEventListener('click', () => {
+      accItems.forEach(item => setItemOpen(item, false));
+    });
+
+    resetBtn.addEventListener('click', () => {
+      if (confirm('체크한 내용을 모두 초기화할까요?')) {
+        checkboxes.forEach(cb => {
+          cb.checked = false;
+          updateItemChecked(cb);
+        });
+        saveState();
+        updateProgress();
+      }
+    });
+
+    // 처음 열었을 때 순서 1만 미리 펼쳐 두기
+    setItemOpen(document.getElementById('item-v1'), true);
+    loadState();
+  </script>
+</body>
+</html>
